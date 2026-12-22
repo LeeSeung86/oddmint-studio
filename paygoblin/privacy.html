@@ -26,6 +26,17 @@
   .card dd { margin: 0 0 0.3rem 0; }
   hr { margin: 56px 0; border: none; border-top: 2px solid #e5e5ea; }
   @media (prefers-color-scheme: dark) { body { background: #111; color: #eee; } th, .scope { background: #222; } th, td { border-color: #444; } .meta { color: #aaa; } h2 { border-color: #333; } a { color: #8ab4f8; } }
+main{overflow-wrap:anywhere}p:has(>strong:first-child){margin-top:1.5em;padding-top:.7em;border-top:1px solid #90989060}section:lang(ko){word-break:keep-all} @media(max-width:480px){main{padding:16px}body{line-height:1.75}}
+  .summary{min-width:0;table-layout:fixed;line-height:1.5;margin:1rem 0 1.5rem}
+  .summary caption{text-align:start;font-size:1.08rem;font-weight:650;margin-bottom:.55rem}
+  .summary tr>:first-child{width:36%}.summary th{font-weight:600;overflow-wrap:anywhere}
+  .summary th a{display:block;padding:.35em .15em;text-underline-offset:.18em}
+  .summary th,.summary td{padding:.72rem;vertical-align:middle}
+  .summary tr:nth-child(even) td{background:#8996890b}
+  .area{scroll-margin-top:1rem}
+  .area:target,.detail-start:target{outline:2px solid #85957f;outline-offset:5px}
+  .back{display:inline-block;margin:.25rem 0;padding:.35rem 0;font-size:.92rem}
+  @media(max-width:480px){section[lang=ko] h1{font-size:clamp(1.15rem,5.5vw,1.5rem);letter-spacing:-.03em}.summary tr>:first-child{width:37%}.summary th,.summary td{padding:.5em;font-size:.92rem}.area{line-height:1.4}}
 </style>
 </head>
 <body>
@@ -34,130 +45,166 @@
 
 <section id="en" lang="en">
 <h1>PayGoblin Privacy Policy</h1>
-<p class="meta">Oddmint Studio · Effective date: December 11, 2026 · PayGoblin for Android (<code>com.paycheckapp.app</code>)</p>
-<p>This policy explains what data PayGoblin handles, where it goes, and how to delete it. The English version is the original; the Korean version below has the same content.</p>
+<p class="meta">Oddmint Studio · iOS 1.0 (13) and Android · Ad-free public releases · Effective December 23, 2026</p>
+<p><strong>What changed.</strong> This update distinguishes built-in iOS audio from Android online features and explains how we retain earlier test records and handle deletion requests.</p>
+<p>The information we handle depends on what you use. For the public iOS app, see A and B. Visits to external pages and support requests are covered in C and D.</p>
+<nav aria-label="Summary and contents by service" id="services">
+<table class="summary"><caption>Summary and contents by service</caption><thead><tr><th scope="col">Go to</th><th scope="col">What happens</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#ios">A. iOS app</a></th><td>Your device manages your earnings and preferences. Audio comes with the app.</td></tr>
+<tr><th scope="row"><a href="#apple">B. Apple payments and subscriptions</a></th><td>Apple handles payment. The app checks your entitlement on your device.</td></tr>
+<tr><th scope="row"><a href="#web">C. Website and policy pages</a></th><td>Opening an external page sends a browser request to its host.</td></tr>
+<tr><th scope="row"><a href="#mail">D. Support, partnerships and privacy requests</a></th><td>Google Workspace handles messages and attachments you choose to send.</td></tr>
+<tr><th scope="row"><a href="#android">E. Android app</a></th><td>Google Play checks subscriptions. Online content requests depend on the feature you use.</td></tr>
+<tr><th scope="row"><a href="#tests">F. Earlier test builds</a></th><td>Separate rules apply to server-based iOS tests and internal Android tests.</td></tr>
+</tbody></table></nav>
+<p><a href="#transfers">International transfers</a> · <a href="#choices">Your choices</a> · <a href="#delete">Request access or deletion</a></p>
+<h2 class="area" id="ios">A. iOS app</h2>
+<p>You can use PayGoblin without signing up, signing in or connecting a bank or financial account. Your device manages pay, work schedules and hours, expenses, additional income, goals, focus history, settings and calculations. We do not send them to our app servers or use them for advertising, ad tracking or optional analytics.</p>
+<p>Installation includes free and premium packs in all supported audio languages, previews, the catalog and focus sounds. Playback requires no separate audio download. This version does not request audio from Supabase or Cloudflare, register new App Attest records or use our servers to verify Apple transactions.</p>
+<p><strong>Home Screen widget.</strong> The app shares display text, amounts earned toward a goal and the target or surplus, progress and a reference time with the iOS widget on your device. Hiding goal amounts masks the figures passed for display. The widget may show an earlier snapshot until the system refreshes it.</p>
+<p><strong>Deletion and backups.</strong> Settings → Data → Erase All Data clears the app database on your device, including settings and locally cached entitlements. Removing the widget leaves your app data in place. Depending on your settings, you may need to manage separate iCloud or computer backups. Section 7 explains how deleting and offloading the app differ.</p>
+<a class="back" href="#services">Back to service summary</a>
+<h2 class="area" id="apple">B. Apple payments and subscriptions</h2>
+<p>The App Store handles monthly auto-renewing subscriptions. Apple determines trial eligibility and displays the applicable terms at purchase. Premium audio requires a valid subscription entitlement verified on your device through StoreKit 2. The device may contact Apple for purchases, restoration, renewal, subscription status, products and storefront country.</p>
+<p>The app stores the product ID, subscription status, check time, expiration and renewal dates and automatic renewal setting on your device. This status record excludes the transaction ID and signed transaction. The app does not send either to our servers. We do not receive your Apple Account email, name, card number or payment method.</p>
+<p>Sign in with the Apple Account used for purchase and choose Restore Purchases in the app. To cancel, go to iOS Settings → your name → Subscriptions → PayGoblin. Deleting app data or the app does not cancel a subscription. <a href="https://www.apple.com/legal/privacy/en-ww/">Apple’s privacy policy</a> covers its own processing.</p>
+<a class="back" href="#services">Back to service summary</a>
+<h2 class="area" id="web">C. Website and policy pages</h2>
+<p><strong>paygoblin.app.</strong> Cloudflare Pages and Pages Functions process your IP address and request path to deliver and protect the website. The public introduction and support pages are separate from the voice experience. Viewing them does not add you to the D1 counter.</p>
+<p><strong>Private web voice experience.</strong> When audio plays, the counter uses a random browser ID to prevent duplicate counts. The browser stores the ID and a confirmation. The counter function stores a hash of the ID in D1 and maintains a cumulative total. This hash prevents the same browser from being counted twice. The counter has no scheduled daily reset. The counter tables do not store IP addresses, earnings, email addresses or selected feelings. Clearing browser data may leave the previous count in place.</p>
+<p><strong>GitHub Pages.</strong> GitHub logs visitors’ IP addresses for security when they open this policy or the Terms. Playing built-in iOS audio does not generate website or policy page visits. <a href="#web-processing">Hosting and processing locations</a></p>
+<a class="back" href="#services">Back to service summary</a>
+<h2 class="area" id="mail">D. Support, partnerships and privacy requests</h2>
+<p>Use hello@paygoblin.app for app or purchase support and privacy requests, and contact@paygoblin.app for general inquiries and partnerships. When you send a message in your email app, we receive your sender name, email address, subject, message and attachments to respond and follow up. You choose what to include and send the message yourself. Please leave out earnings, goal amounts, payment details and passwords.</p>
+<p>We delete ordinary correspondence when no longer needed and within one year of resolution. Section 11 covers records subject to statutory retention. Your email may be processed outside Korea. Sending a message voluntarily does not by itself constitute separate consent to a transfer. <a href="#email-transfer">Email delivery, transfers and options</a> · <a href="#delete">Request access, correction, deletion or suspension</a></p>
+<a class="back" href="#services">Back to service summary</a>
+<h2 class="area" id="android">E. Android app</h2>
+<p>Earnings calculations and the built-in Goblin voice work on your device. On a typical first launch, the app does not automatically request the voice pack catalog or notices from Supabase. It does check subscription status with Google Play at startup and when you return to the app. Sections 5 and 8 explain which features contact our servers, when automatic requests can occur and what Google processes. The public Android release has no ads.</p>
+<a class="back" href="#services">Back to service summary</a>
+<h2 class="area" id="tests">F. Earlier test builds</h2>
+<p>Earlier iOS tests used servers for audio requests and authentication. When testers downloaded a full pack with a subscription, our server verified the signed transaction and sent Apple the transaction ID. Updating does not erase existing access logs or App Attest records. A test build that can still run may reconnect.</p>
+<p>Keys become eligible for daily cleanup after more than 180 days of inactivity. Challenges are valid for ten minutes. Their records are cleared separately. The default retention period for API and database logs is seven days. Sections 5–8 describe backups and other logs. The advertising disclosures for Android vc18 apply only to participants in that internal test.</p>
+<a class="back" href="#services">Back to service summary</a>
+<h2 class="detail-start" id="details">Details of processing, legal grounds, retention and rights</h2>
+<h2>1. Scope</h2>
+<p>You can use PayGoblin without creating an account or signing in. Your device calculates earnings. The public releases for iOS and Android have no ads. Sections 8 and 11 cover emails you choose to send us.</p>
+<p class="scope"><strong>Public iOS release.</strong> The app includes free and premium voice packs in all supported audio languages, previews, the catalog and focus sounds. Opening or playing them does not contact Oddmint Studio’s content servers. Premium audio requires an active subscription verified on your device through StoreKit 2. Section 8 explains what happens when you visit external pages or send email. We describe Android and earlier iOS test builds separately below.</p>
+<h2>2. Information on your device</h2>
+<p><strong>Earnings and goals.</strong> Pay amounts, pay type, currency, working hours, schedules, calendar edits, expenses, additional income, goal names and amounts, savings targets and monthly results are stored on your device. We do not send these details or real-time earnings calculations to our app servers.</p>
+<p><strong>Voice settings.</strong> Your device stores language, display and voice pack preferences. The iOS app does not save your comfort card choice or send your pack selection or voice language to our servers. On Android, downloading a pack sends its ID and language to the server. The request path may appear in access logs (section 6).</p>
+<p>On Android, the device keeps the product, subscription status, renewal setting and last check time. If you enter an access code, the device also keeps the code, access pass and expiry time to renew the pass. On iOS the app stores product and subscription status, the check time, expiry and renewal dates and the renewal setting on your device. It does not save the signed transaction or transaction ID in that cache. On iOS, paid voice packs are available only through an Apple in-app subscription. The iOS app does not accept or redeem access codes, grant paid content access through a code-based pass or renew such passes. The server used for earlier iOS test builds also blocks code redemption and pass-based downloads on the iOS App Attest authentication path.</p>
+<h2>3. Device backups</h2>
+<p><strong>iOS.</strong> Depending on your settings, app data such as earnings and preferences may be included in iCloud or computer backups. Built-in audio is part of the app installation. Prior backups may contain downloads from older test builds. Deleting data on the device may leave existing backup copies. Manage these through iCloud settings or the computer that holds the backup.</p>
+<p><strong>Android.</strong> When enabled, Google backup may include the app database, earnings, hours, goals, access codes, passes, subscription status and downloaded voices. Temporary cache files are excluded. A backup can be restored on another device. You can manage backups in device settings. Neither platform sends these operating system backups to our app servers.</p>
+<h2>4. Advertising and grounds for processing</h2>
+<p><strong>iOS 1.0</strong> has no ads. The binary includes neither the Google Mobile Ads SDK nor the Google UMP SDK. The app does not request ads, collect the advertising identifier (IDFA), track users for advertising or request App Tracking Transparency (ATT) permission. The app has no analytics or tracking SDKs.</p>
+<p><strong>Android.</strong> Free users and subscribers see no ads. The app excludes Google Mobile Ads and UMP, does not initialize advertising SDKs or request advertising ID permissions, and does not request ads, collect advertising IDs, track you for advertising or transfer data abroad for advertising or ad consent. Sections 5–8 cover service and security data.</p>
+<p><strong>Android vc18 internal test participants only.</strong> The internal test build uses Google LLC’s AdMob (Google Mobile Ads SDK) for banner ads and User Messaging Platform (UMP) to manage consent. Ad delivery, measurement, fraud prevention, diagnostics and consent management may involve the advertising ID, IP address and approximate location derived from it, device and app information, ad interactions, diagnostics and consent choices. The ad SDK does not receive your earnings or goals. Any remaining test records follow the retention and deletion rules that applied when collected.</p>
+<p><strong>Public iOS release.</strong> The app plays the built-in voice and previews locally. Paid voices play when StoreKit confirms access. The app does not send signed transactions or transaction IDs to our servers to verify subscriptions. Visiting a website and emailing us are separate activities.</p>
+<p><strong>Android and earlier iOS test builds that used our servers.</strong> Items 1 to 5 below describe content delivery and authentication for these versions. Some records remain for security and troubleshooting. We do not use them for advertising, tracking or listening analytics.</p>
+<p><strong>Processing without separate consent in South Korea.</strong> Under Korea’s Personal Information Protection Act, Article 15(1)4 covers only what is needed to perform a contract with you or take steps you request before contracting. We rely on Article 15(1)6 only for necessary and proportionate processing closely related to a legitimate interest that clearly outweighs your rights. Section 8 addresses international transfers separately.</p>
+<p><strong>1. Delivering content · Article 15(1)4.</strong> We use the IP address and request path to return a list, preview or file, and the pack ID, language and version where needed to select it. The request is processed for delivery. The connection records that remain are described under items 4–5 and section 6.</p>
+<p><strong>2. Checking a paid subscription · Article 15(1)4.</strong> When you download a full voice pack using a subscription in an earlier iOS test build, our server verifies the signed transaction and sends the transaction ID to Apple to check entitlement. On Android, when you download a premium pack using a subscription, our server checks entitlement with Google Play using the package name and purchase token. We process these values and the replies for the check and keep no separate server copy. Local status and the stores’ own records are separate (sections 2, 5 and 8).</p>
+<p><strong>3. App authentication and protection against replay · Article 15(1)6.</strong> We protect restricted content from forged and repeated requests. In earlier iOS test builds we use App Attest to verify that requests come from a genuine app. The key ID, public key, environment, signature counter and dates allow our server to verify later signatures and reject replayed requests. Records become eligible for scheduled cleanup after more than 180 days without use. A challenge expires in ten minutes. Used challenge IDs and expiry times are cleared separately. On Android we check Play Integrity tokens and verdicts at request time. See sections 5–6 for details and backup retention.</p>
+<p><strong>4. Preventing abuse · Article 15(1)6.</strong> Network security systems help prevent automated mass requests and unauthorized downloads. They process IP addresses, request paths, IDs and times, TLS characteristics and bot scores. Network providers and IP-based location estimates may also appear automatically in connection logs (section 6). API and database logs normally last seven days. Separate rules apply to security and function logs (sections 6 and 8).</p>
+<p><strong>5. Server security and troubleshooting · Article 15(1)6.</strong> Request IDs, paths, times, status codes, durations, refusal reasons and error categories help trace failed requests, contain attacks and restore access. A request ID can associate a refusal with a particular request. API and database logs are normally retained for seven days. See sections 6 and 8 for other infrastructure records.</p>
+<p><strong>6. Answering inquiries.</strong> We use your sender name, reply address, subject, message and relevant attachments to resolve service and purchase questions or take steps you request before contracting (Article 15(1)4). For other inquiries, we use only the information needed to respond and follow up where the conditions of Article 15(1)6 in this section are met. Ordinary correspondence is deleted when no longer needed, no later than one year after resolution. We handle statutory rights requests and retain required transaction or dispute records to meet legal obligations (Article 15(1)2, PIPA Articles 35–38 and section 11 below).</p>
+<p><strong>Separate choices.</strong> We do not collect data for optional analytics or advertising in the public releases. Sending a support email is voluntary. Accepting the Terms does not give consent for a separate purpose. Section 9 covers the earlier Android internal advertising test. See <a href="#delete">section 11</a> for objections, withdrawal where consent applies and other rights.</p>
+<h2>5. Payments, voice packs and app authentication</h2>
+<p><strong>Store purchases.</strong> Apple and Google handle purchases, trials, payments, renewals and restoration for their respective stores. PayGoblin does not receive card numbers. The iOS app does not receive your Apple Account email, name or payment method and does not use appAccountToken.</p>
+<p><strong>Public iOS release.</strong> The app uses bundled content and does not read a previously downloaded catalog or old App Attest credentials. It does not download voice packs, fetch notices from a server or contact Supabase or its voice-access function. It does not create or register App Attest keys, perform App Attest authentication or submit Apple transactions to us for verification. The in-app FAQ is hidden in this version.</p>
+<p><strong>Public iOS release and Apple services.</strong> StoreKit may check subscription status at launch, when you return and periodically. Opening Home for the first time may trigger a product and storefront country lookup. Purchases, restoration and checking current access may need a connection to Apple. Our servers do not look up your subscription status using a transaction ID.</p>
+<p><strong>Android content requests.</strong> The app requests the voice pack catalog from Supabase when you open the shop or when a premium voice feature needs it. It fetches notices or FAQs when you open the corresponding screen and the focus sound list when you enter the work focus screen. These requests, previews and downloads may leave the connection records described in section 6.</p>
+<p><strong>Automatic requests on Android.</strong> At startup and during background tasks, the app normally uses a saved or built-in catalog. If you already use a premium pack and have no saved list, the app may request the catalog once when the app screen opens to restore it. If a pass issued for an access code is about to expire, the app may automatically request renewal.</p>
+<p><strong>Google Play on Android.</strong> At startup and when you return to the app, PayGoblin checks subscription status through Google Play Billing. The app may also check product details and the storefront country with Google Play. These checks are separate from Supabase content requests. Section 8 distinguishes billing diagnostics from purchase verification.</p>
+<p><strong>Earlier iOS test builds only.</strong> Requests for the shop catalog, previews, downloads, focus sounds, notices or FAQs could generate access logs. When a premium pack was in use and the saved catalog was missing, opening the app could trigger a one-time catalog request.</p>
+<p><strong>Play Integrity on Android.</strong> Previewing a premium pack is free. When you preview or download a premium pack, the app sends the pack name, voice language, version and a Play Integrity token to our server. Previews do not send a purchase token. Subscription downloads add a purchase token, while pass-based downloads add the pass instead. When you redeem an access code, the app sends the code and a Play Integrity token to our server for verification.</p>
+<p>Google Play Integrity processes a request hash, app and device attestation details and Play licensing status. The server checks Google’s verdict for the specific request made within the last ten minutes. A valid subscription or pass allows a ten-minute download link. Server settings hold hashes of issued codes, not the codes entered by users. A signed pass lasts seven days and can be renewed while its code remains valid.</p>
+<p><strong>Authentication in earlier iOS test builds only.</strong> We use Apple App Attest for app authentication and abuse prevention. We record the key ID, public key, environment, signature counter, creation time and last use. The last-use timestamp starts at registration and is updated each time we successfully verify a request signature. The server record for that key becomes eligible for deletion once more than 180 days have elapsed since last use. Authentication challenges are valid for ten minutes. To prevent reuse, we record used challenge IDs and expiry times. Expiry ends validity but does not immediately erase the record. A daily cleanup is scheduled for 03:17 UTC (12:17 Korea time) to delete eligible keys and expired challenge records. The server also checks for eligible keys at registration and clears expired challenge records during challenge use. Actual deletion depends on successful cleanup. Section 6 explains backup retention.</p>
+<p><strong>When you preview or download a protected pack in earlier iOS test builds.</strong> The app sends the pack ID, language, version, request time, key ID and a signed proof of the request to our server. The device first registers its key by sending the key ID, a challenge and Apple’s attestation. If the server no longer has the key record, the app can register a new key and retry once. Playing a saved file does not refresh the key’s last-use time. Section 8 explains the additional subscription check for full downloads.</p>
+<p>Previews in earlier iOS test builds use App Attest without sending signed purchases. Only these earlier iOS builds send a signed transaction to our server to download a full pack using a subscription. Purchases are restored through StoreKit.</p>
+<h2>6. Server access logs and retention</h2>
+<p class="scope">These app server records concern Android and earlier iOS test builds that contacted our servers. Using built-in content in the public iOS release does not create these records. Section 8 covers external web pages and support email.</p>
+<p><strong>Connection records.</strong> Online content and authentication requests from Android and earlier iOS test builds pass through Supabase and Cloudflare. For delivery and security the infrastructure logs the IP address without first anonymizing it, User-Agent, request path, time, status and request ID. The request method, duration and app and OS versions may also appear. Supabase Storage logs include the IP address and the request path identifying the voice pack and language. Edge Functions request logs include the IP address, IP-based city and postal code estimates, network provider, JA3/JA4 fingerprints and bot score. The API gateway logs we reviewed did not contain a postal code. Cloudflare also derives country and region from IP addresses. These locations are estimates, not GPS readings. The User-Agent of earlier iOS test builds can include the build number. Oddmint Studio does not use the city, postal code, network provider or iOS build number for its own purposes.</p>
+<p><strong>Security and request history.</strong> The infrastructure automatically processes and records TLS fingerprints (JA3/JA4) and bot detection information, including Cloudflare security scores. We do not use them for separate analytics. A pack request path can reveal its ID and language. While logs are retained, IP and User-Agent together can reconstruct pack requests. A request ID can link a denial to connection details. A request does not establish that you played the file or chose a particular card. No shared identifier directly links an App Attest key to an IP address.</p>
+<p><strong>Voice access function logs.</strong> The voice-access function can record access denial reasons. For Apple connection failures in earlier iOS test builds it logs only a predefined error category and omits the original error and request URL. Its own logs exclude transaction IDs, signed Apple transactions (JWS), purchase tokens, authentication codes, access codes and request bodies. These limits apply to the function’s logs, separately from the infrastructure logs above.</p>
+<p><strong>Supabase Pro.</strong> Our project uses the All log setting. The standard retention period for API and database logs is seven days. We can view the last seven days of logs in the project dashboard. This window does not guarantee permanent deletion of all copies held by the provider after seven days. The database logging configuration records schema changes, distinct from the request records above. Function, file delivery, security and platform operations logs can follow different schedules. This seven-day period does not apply to authentication records (section 5) or all backup copies.</p>
+<p><strong>Recovery backups.</strong> The primary database is backed up once a day. We keep the seven most recent daily backups. App Attest key records and used challenge IDs and expiry times deleted from the live database may remain in earlier daily backups for up to seven days after deletion. Access is restricted to recovery purposes and backups rotate on the retention schedule. On restoration, we recheck and remove records due for deletion or expiry before resuming service. Device-only pay, work hours and goals and audio objects in separate file storage are not part of this database backup.</p>
+<h2>7. Deletion, disposal and safeguards</h2>
+<p>For Android and earlier server-based iOS test builds, we encrypt communications with our servers and restrict authentication tables using row-level security and server roles. We review the need and period for keeping inquiries and promptly delete unnecessary records. Records required by law are kept separately and used only for that purpose. We delete electronic records to prevent recovery and shred any printouts. See sections 5–6 for authentication records and provider logs.</p>
+<p><strong>Protection by recipients.</strong> Our standard for any third party with whom we share user data is protection at least equivalent to this policy and the applicable App Store Review Guidelines. The <a href="https://supabase.com/legal/customer-resources/data-processing-addendum">Supabase DPA, sections 5–6</a> restricts access to personnel who need it and are bound by confidentiality. It requires written terms that are at least as protective in substance as that DPA for authorized subprocessors, including <a href="https://supabase.com/legal/subprocessor-list/October-12-2026.pdf">Cloudflare for hosting and content delivery</a>. Supabase remains responsible for their compliance.</p>
+<p>The <a href="https://workspace.google.com/terms/dpa_terms.html">Google Workspace data processing terms, sections 7 and 11</a> cover encryption, confidentiality and access limited to delegated tasks. Google remains responsible for its subprocessors. Store operators also process account and payment data independently under the policies in section 8. Apple requires its service providers to follow its instructions and privacy policy. You may contact us under section 11 about a recipient or to withdraw consent for processing based on consent.</p>
+<p><strong>iOS.</strong> Settings → Data → Erase All Data clears the on-device app database (SQLite), including earnings, work and goals. It leaves bundled audio in place and does not cancel a store subscription. Deleting the app removes its local files. Offloading the app can leave data on the device. Server records and backups from earlier test builds follow their own retention schedules.</p>
+<p><strong>Earlier iOS tests.</strong> Clearing the app database in a server-based test build left its local key ID file (app-attest.json) in place. Updating or removing the app does not erase previously generated server keys, access logs or backup copies. A test build that can still run may contact the server again. A successful signature check updates the key’s last-use time. See sections 5 and 6.</p>
+<p><strong>Android.</strong> Settings → Data → Erase all data clears earnings, work and goal records, settings, codes, passes and subscription status from the app database. It does not clear downloaded voices, the pack list, ad SDK data from the vc18 internal test or store purchase history.</p>
+<p>We cannot remotely restore or erase device-only data. Manage iCloud, Google or device backup copies separately (section 3). Uninstalling stops new requests from that installation. It does not reset server retention periods (sections 5–6) or cancel a store subscription. Use <a href="#delete">section 11</a> to request deletion of server records.</p>
+<h2 id="transfers">8. External services and international transfers</h2>
+<p class="scope">A–B. The public iOS app verifies entitlements locally. Apple handles its own store operations. C. Web hosts receive browser requests when you visit their pages. D. Google Workspace processes messages upon delivery. E–F. The content server, access logs and authentication records below concern Android and earlier tests only.</p>
+<p><strong>Transfers from Korea.</strong> For overseas processing and storage entrusted to Supabase and its delivery providers to supply content and verify access on Android and earlier iOS test builds, we rely on PIPA Article 28-8(1)3(a) only to the extent necessary for the contract with you. The same basis is limited to necessary outsourced handling of contract-related support email by Google Workspace. The grounds in section 4 for collecting and using information do not extend this exception to other purposes. <a href="#choices">Section 9</a> explains how to refuse and the effects of refusal.</p>
+<p>When an overseas provider collects information directly from you, its own collection process applies. The sections below identify the requests our server makes separately. The app uses HTTPS for the online content and authentication requests described here. Opening an email draft does not send a message. The public iOS app does not initiate the international transfers for voice delivery, App Attest registration or developer-server purchase checks described for earlier tests. Apple’s own payment services, visits to hosted pages and correspondence have separate processing arrangements.</p>
+<p><strong>Supabase Pte. Ltd. · Voice delivery and authentication for Android and earlier iOS test builds</strong> · <a href="mailto:privacy@supabase.com">Privacy contact</a></p>
+<p>On Android and in earlier iOS test builds, Supabase Pte. Ltd. (Singapore) processes requests for catalogs, previews, downloads, authentication, focus sounds, notices and FAQs. These requests include the missing-catalog recovery described in section 5 and, on Android, renewal of access-code passes nearing expiry. Supabase receives the data in sections 5 and 6 over HTTPS to locate packs, verify access and prevent abuse. The database containing the App Attest records described in section 5, its daily backups and the original voice files in Storage are in Northern Virginia, United States (us-east-1). The database stores authentication records as described in sections 5 and 6. The audio files in Storage are supplied by us. We do not upload your earnings or goals with these requests.</p>
+<p>Under section 6.1 of the Supabase data processing agreement, the selected region applies to the primary database and its backups. System logs, metadata and support records may be processed elsewhere. Singapore is the location of the contracting entity. It does not determine where each request runs.</p>
+<p><strong>Where requests run.</strong> Edge Functions normally run near you. Requests from Korea have run in Seoul, but the region is not fixed. The <a href="https://supabase.com/docs/guides/functions/regional-invocation">published regions</a> cover South Korea, Japan, India, Singapore, Australia, Canada, the United States, Germany, Switzerland, Ireland, the UK, France and Brazil. These are possible locations for running a function. This list does not tell you where we ran a particular request or where the provider stores the resulting logs.</p>
+<p><strong>Logs and support.</strong> Supabase reports that logs used to operate its platform are ingested and stored in EU data centers. This regional statement concerns platform operations. It does not establish that all the request data in section 6 is copied to the EU. Supabase, Inc. in the US may provide support or operational assistance when needed. The <a href="https://supabase.com/legal/customer-resources/subprocessor-list">subprocessor list</a> also names Amazon Web Services (AWS) and Google for hosting. It does not assign each record to a particular provider. <a href="https://supabase.com/legal/privacy-resources/data-residency-and-transfers-faq">Storage and access locations</a></p>
+<p><strong>Cloudflare, Inc. (US) · Android and earlier iOS test builds</strong> · <a href="mailto:privacyquestions@cloudflare.com">Privacy contact</a></p>
+<p>Earlier iOS test builds connect directly to our Supabase project for voice pack lists (including the automatic lookup in section 5), notices and FAQs, focus sound lists, and requests to our server for app authentication, previews and downloads. Download links returned by our server must use the same Supabase host. These requests do not go through paygoblin.app. Cloudflare provides hosting and content delivery as a Supabase subprocessor. Requests for lists, files and authentication can involve the IP address, request path and connection and security data described in section 6. Voice files may be cached near you. Supabase’s processing terms below cover personal data processed on its behalf, including copies held by authorized subprocessors.</p>
+<p>Under section 6.2, Supabase must impose substantively equivalent safeguards in writing on authorized subprocessors and remains responsible for their compliance.</p>
+<p><strong>Supabase retention.</strong> The Pro plan retains <a href="https://supabase.com/docs/guides/observability/logs">API and database logs</a> for seven days. <a href="https://supabase.com/docs/guides/platform/backups">Daily database backups</a> have a separate seven-day recovery window. Function, file delivery, security and operational logs can follow different schedules.</p>
+<p>For covered personal data, <a href="https://supabase.com/legal/dpa">Schedule 3 of the Supabase processing terms</a> sets the contract term as the general retention period, subject to earlier deletion through available service controls. Sections 5 and 6 of this policy describe the shorter schedules for specific records.</p>
+<p>Under section 11.2 of those terms, if we delete the project or our account is deleted or terminated, covered data, including backups and copies held by authorized subprocessors, is generally deleted within 30 days. Covered data in system logs may remain on the standard schedule for up to 365 days after that event. Legal obligations may require longer retention. Uninstalling the app does not trigger these deadlines.</p>
+<p>The safeguards continue during these exceptions. Unless required by law, retained copies cannot be restored or otherwise actively processed. They must be deleted at the end of the applicable period.</p>
+<p id="web-processing"><strong>Cloudflare, Inc. · Website visits.</strong> When you open paygoblin.app or its support page, Cloudflare Pages and Pages Functions handle the web request, including your IP address and requested path. The browser connects over HTTPS. This is our direct website hosting arrangement, separate from Supabase’s use of Cloudflare. Under <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">Cloudflare’s standard processing terms</a>, covered data is retained until the contract ends or the data is no longer needed for the parties to perform their obligations, whichever comes first. This describes the direct website service where those terms apply.</p>
+<p>Our public introduction and support pages do not register visits in the voice experience counter. Visiting them does not write a browser identifier, IP address or requested path to the counter database. This is separate from Cloudflare’s processing of web requests.</p>
+<p><strong>Routing and logs.</strong> The <a href="https://www.cloudflare.com/network/">global edge network</a> routes requests according to network conditions. Cloudflare’s <a href="https://www.cloudflare.com/trust-hub/south-korea-pipa/">South Korea FAQ</a> identifies the United States and Europe for network metadata and associated logs. Cloudflare’s <a href="https://developers.cloudflare.com/data-localization/metadata-boundary/">customer log documentation</a> also says that without a regional restriction, logs may be stored in its core data centers around the world. A network location that handles a request may differ from where logs are processed. Cloudflare distinguishes logs processed for customers from network data it processes for its own security purposes. See its <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a> and <a href="https://www.cloudflare.com/gdpr/subprocessors/">subprocessor list</a>.</p>
+<p><strong>Viewing this policy and the Terms.</strong> These two pages are hosted on <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>. When you visit, GitHub logs and stores your IP address for security even if you are signed out. Opening the pages in your external browser sends a web request to GitHub. The policy links do not include pay amounts, goals or device IDs. These hosting records are separate from the app’s API and database logs. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a> describes processing in the United States and other locations. Its general description does not specify where a particular visit is logged or how long that IP record is retained.</p>
 
-<h2>1. At a glance</h2>
-<div class="tbl"><table>
-  <tr><th>Question</th><th>Answer</th></tr>
-  <tr><td>Do I need an account?</td><td>No. There's no sign-up or login, and we don't create an ID for you.</td></tr>
-  <tr><td>Does the app send my pay, work schedule, goals or amounts to your server?</td><td>No. The app has no feature that sends them to Oddmint Studio or to any other service. They leave your phone only if you use Android's own backup (section 3).</td></tr>
-  <tr><td>Do you get my card details?</td><td>No. We never receive card numbers or other payment method details; Google Play handles payment. The app processes your subscription product and status, and the purchase token needed to verify it.</td></tr>
-  <tr><td>Is a purchase token sent to your server?</td><td>Yes, only when you download a paid voice pack with a subscription (section 5).</td></tr>
-  <tr><td>Do your service providers keep logs?</td><td>Yes. Our hosting provider, Supabase, keeps request logs that can include your IP address (section 6).</td></tr>
-  <tr><td>Do you keep emails I send you?</td><td>General inquiries are deleted within 1 year after we handle them. Records that law requires us to keep are kept for that period (section 11).</td></tr>
-</table></div>
-
-<h2>2. What the app keeps on your phone</h2>
-<ul>
-  <li>Pay (amount, pay type, currency), work schedule, calendar changes, extra income entries</li>
-  <li>Goal names and amounts, savings goal, monthly results</li>
-  <li>Settings (language, theme, voice options and choices, display options)</li>
-  <li>Subscription status reported by Google Play (product, whether it's active, auto-renew, when it was checked). Purchase tokens are not saved.</li>
-  <li>If you entered an access code: the code as you typed it, the access pass our server issued, and when the pass expires. The app uses the saved code to renew the pass on its own (section 5).</li>
-  <li>Downloaded voice files and the voice pack list</li>
-</ul>
-
-<h2>3. Android backup</h2>
-<p>PayGoblin uses Android's standard backup setting. If backup is turned on in your phone's Google settings, Android may copy the app's data to <em>your own</em> Google account backup and restore it on a new phone. That includes the app database (everything in section 2, including a saved access code and pass) and downloaded voice files, but not temporary (cache) files. Android and Google do this under your settings; nothing is sent to Oddmint Studio. You can turn it off in your phone's backup settings.</p>
-
-<h2>4. Services that process data</h2>
-<div class="tbl"><table>
-  <tr><th>Service (company)</th><th>What it processes</th><th>Why and when</th></tr>
-  <tr><td>Google AdMob: Mobile Ads SDK and User Messaging Platform (Google LLC)</td><td>Advertising ID, IP address, device and app information, ad interactions, diagnostics, consent choices</td><td>To show one banner ad when ads aren't removed, measure ads, prevent fraud, and ask for consent where required. No ads are requested while ads are removed. The ad SDK gets none of your pay, goals or amounts.</td></tr>
-  <tr><td>Google Play Billing (Google LLC)</td><td>Purchase and subscription records of your Google Play account</td><td>Selling and managing subscriptions, the store's free trial, restoring purchases</td></tr>
-  <tr><td>Google Play Integrity API (Google LLC)</td><td>Per Google: the request details (including a hash of our request), app information (package name, version, signing certificate), Google Play licensing status, and device attestation information. Our server receives Google's verdict about the app and device, not your identity.</td><td>Only when you play a paid pack's preview, download a paid pack, or enter an access code, to check that the app came from Google Play and runs on a genuine device</td></tr>
-  <tr><td>Supabase (Supabase Pte. Ltd.)</td><td>Request information (section 6) and what the app sends to our server function (section 5)</td><td>Delivering the voice pack list and voice files, and running the server function that checks access to paid voice files</td></tr>
-</table></div>
-<p>Google <a href="https://policies.google.com/privacy">Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a> · Play Integrity <a href="https://developer.android.com/google/play/integrity/terms">data safety</a> · Supabase <a href="https://supabase.com/privacy">Privacy Policy</a></p>
-
-<h2>5. Voice packs and access codes: what goes to our server function</h2>
-<div class="tbl"><table>
-  <tr><th>When</th><th>Sent to our server function</th><th>Not sent</th></tr>
-  <tr><td>Paid pack preview</td><td>Pack name, voice language, version, Play Integrity token</td><td>Purchase token, access pass, anything about pay or goals</td></tr>
-  <tr><td>Paid pack download with a subscription</td><td>The same, plus your subscription's purchase token</td><td>Payment details, pay or goals</td></tr>
-  <tr><td>Paid pack download with an access pass</td><td>The same, plus your access pass</td><td>Purchase token, payment details, pay or goals</td></tr>
-  <tr><td>Entering an access code</td><td>The code, Play Integrity token</td><td>Anything else</td></tr>
-</table></div>
-<p>How each request is checked:</p>
-<ul>
-  <li><strong>Paid previews, paid downloads and access code exchanges:</strong> for each of these requests, the server asks Google to decode the Play Integrity token and checks that it was made for this exact request, by the Google Play copy of PayGoblin, on a genuine device, within the last 10 minutes.</li>
-  <li><strong>Download with a subscription:</strong> the server asks Google Play whether the purchase token belongs to a basic or supporter subscription that is valid now (the store's free trial counts). Only then does it return download links that work for 10 minutes.</li>
-  <li><strong>Download with an access pass:</strong> the Play Integrity check above still runs. The server skips the Google Play subscription lookup and instead checks the pass's signature, that it hasn't expired, and that the code it came from is still accepted. Only then does it return the same 10-minute links.</li>
-  <li><strong>Access codes</strong> are issued by Oddmint Studio (for example, to Google Play's reviewers). The server keeps only the SHA-256 hash of each code we issued, as a server setting. The code you type is compared with it and not stored. If it matches, the server returns a signed pass valid for 7 days. An access pass is not a Google Play subscription.</li>
-  <li>Our server function has no database and stores none of these values. Its own log records only why a request was refused (for example, "subscription not valid"), never a token, code or pass.</li>
-  <li>The free Basic (goblin) voice is included in the app and needs no request.</li>
-</ul>
-
-<h2>6. Logs kept by Supabase</h2>
-<p>Based on Supabase's documentation for our current plan (Free):</p>
-<ul>
-  <li><strong>Requests for the voice pack list and voice files:</strong> the time, the address requested, your IP address, your device's user agent, and approximate location derived from your IP address (such as country, region and city) can be logged.</li>
-  <li><strong>Calls to our server function:</strong> the time, method, path, response status, duration and a few headers, including the user agent, are logged. Request and response bodies (so tokens, codes and passes) are not logged.</li>
-  <li><strong>How long we can view logs:</strong> on the Free plan, Supabase lets us view API and database logs for 1 day. It doesn't state a viewing period for function and storage logs.</li>
-  <li><strong>When Supabase deletes all copies:</strong> Supabase doesn't publish a fixed deletion time for these request logs while our project is running. Its Data Processing Addendum says that after our project is deleted, or our Supabase account is deleted or terminated, data in system logs may be kept for up to 365 days from that event under Supabase's retention schedule.</li>
-</ul>
-
-<h2>7. Deleting your data</h2>
-<ul>
-  <li><strong>Settings → Data → Erase all data</strong> deletes everything in the app database: pay, schedule, calendar changes, goals, monthly results, extra income, settings (including an access code and pass) and the saved subscription status. It does <em>not</em> delete downloaded voice files, the saved voice pack list, data kept by the ad SDK, or your purchases in Google Play.</li>
-  <li><strong>Uninstalling the app</strong> deletes all of its data on the phone, including voice files. A copy in your own Android backup (section 3) follows your Google settings.</li>
-  <li>Subscriptions are managed and canceled in Google Play. Uninstalling the app or erasing its data doesn't cancel a subscription.</li>
-  <li>We don't store your pay, work schedule or goals on our servers; you can delete them yourself in the app. Logs at Supabase are kept and deleted as described in section 6, and data held by Google follows Google's policies.</li>
-</ul>
-<h3 id="delete">Asking us to delete data</h3>
-<ul>
-  <li><strong>How:</strong> email <a href="mailto:damos086@gmail.com">damos086@gmail.com</a> with the subject "PayGoblin data deletion" and say what you'd like deleted. There's no account, so please tell us the email address you wrote to us from, if your request is about emails.</li>
-  <li><strong>What we can delete:</strong> emails and inquiry records you sent us. We can't identify you in Supabase's request logs (they expire as described in section 6), and data held by Google (ads, Google Play purchases) is handled under Google's own tools and policies. Data on your phone can be deleted in the app or by uninstalling it.</li>
-  <li><strong>What we must keep:</strong> records the law requires us to keep, such as records of consumer complaints or disputes for users in South Korea (section 11), are kept for that period and then deleted.</li>
-</ul>
-
-<h2>8. Where data is processed</h2>
-<ul>
-  <li><strong>Google</strong> (Google LLC, United States) processes the data in section 4 on its own infrastructure, which includes servers in the United States and other countries.</li>
-  <li><strong>Supabase</strong>, in four parts:
-    <ul>
-      <li><strong>Voice files (originals):</strong> stored in the United States (<span class="nw">AWS us-east-1</span>, N. Virginia).</li>
-      <li><strong>Server function:</strong> runs in the Supabase region closest to the user, so the region depends on where you are. In our test from South Korea it ran in Seoul (<span class="nw">ap-northeast-2</span>).</li>
-      <li><strong>Content delivery network:</strong> files are delivered through a CDN (Cloudflare is listed among Supabase's sub-processors for CDN) that keeps temporary copies at locations around the world.</li>
-      <li><strong>Platform logs:</strong> According to Supabase, logs used to operate and secure its platform are collected and stored in data centers in the European Union.</li>
-    </ul>
-  </li>
-  <li>All of this data is sent over encrypted connections (HTTPS/TLS).</li>
-</ul>
-
-<h2>9. Your choices</h2>
-<ul>
-  <li><strong>Ads:</strong> you can reset or delete your advertising ID in your phone's settings, change your ad privacy choices under Settings → Ads and subscription (when shown in your region), or subscribe, which removes ad requests entirely.</li>
-  <li><strong>Voice features:</strong> paid previews, downloads and access codes are only used when you choose them. The app checks the voice pack list when it starts online; using the app offline skips that request, and pay tracking and the built-in goblin voice keep working.</li>
-</ul>
-
+<p><strong>Apple App Store · Direct iOS billing</strong> · <a href="https://www.apple.com/legal/privacy/contact/">Apple privacy contact</a></p>
+<p>For Korean storefront users, <a href="https://www.apple.com/legal/privacy/kr/affiliated-company/">Apple Services Pte. Ltd. (Singapore)</a> provides App Store services. The responsible entity varies by territory. Apple directly handles account and payment information at purchase, renewal and restoration. Under its <a href="https://www.apple.com/legal/privacy/en-ww/">privacy policy</a>, Apple generally stores personal data in the US. Apple retains <a href="https://www.apple.com/legal/privacy/data/en/app-store/">purchase and download records</a> under regional financial reporting laws, generally for at least ten years for most customers. This describes Apple’s own records, not the retention period for the authentication keys or API requests of earlier iOS test builds. Basic features are available without a purchase.</p>
+<p><strong>Earlier iOS test builds only · Apple App Store Server API</strong> · <a href="https://www.apple.com/legal/privacy/contact/">Apple contact</a></p>
+<p><strong>Restore and download in earlier iOS tests.</strong> Restoring purchases checks current entitlements with Apple through StoreKit. Restoration alone and previews do not send the signed transaction (JWS) to our server. When you request a full voice pack in an earlier iOS test build using your subscription, the app sends the JWS over HTTPS to our server. Our server verifies the signature, app and product without forwarding the JWS to Apple.</p>
+<p><strong>Server-to-server request for earlier test builds.</strong> The only user-related value our server sends to Apple to check subscription status is the transaction ID. It is part of the HTTPS request path for Apple’s <a href="https://developer.apple.com/documentation/appstoreserverapi/get-all-subscription-statuses">subscription status API</a>. For this call, Apple sees the Supabase server’s IP address. We do not forward your IP address or App Attest key ID. Our server checks the response in memory and discards it. It processes app authentication and transaction data in the same request without keeping a record that links them. We do not store the transaction ID or JWS in our database or write them to the function’s own logs. These limits describe our own records and do not establish what the infrastructure provider logs for outbound requests. Apple’s retention period for its own purchase records does not tell us how long Apple keeps API request data. Section 6 explains the logging limits. If we cannot verify entitlement, we cannot issue a link to download the full pack.</p>
+<p><strong>Earlier iOS test builds only · Apple App Attest</strong> · <a href="https://www.apple.com/legal/privacy/contact/">Apple contact</a></p>
+<p>When registering an app key, the device requests <a href="https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity">attestation from Apple</a> to help prevent fraudulent requests. Apple’s attestation does not contain a hardware identifier. Our server verifies the initial attestation and keeps the key record described in section 5. For later requests using that key, our server verifies the signature and counter locally with the registered public key and stored counter. It does not ask Apple to issue a new attestation for each request. The subscription status check above is a separate operation. Sections 5 and 6 describe our key records, cleanup and backups. Apple’s own processing is governed by its privacy policy. Without attestation, protected online requests may be denied.</p>
+<p><strong>Google Play Billing · Direct Android billing</strong> · <a href="https://support.google.com/policies/contact/general_privacy_form">Google privacy contact</a></p>
+<p>Google Play directly processes account and payment details at purchase, renewal or restoration. Google’s own records for the services below follow its <a href="https://policies.google.com/privacy">privacy policy</a> and <a href="https://policies.google.com/technologies/retention">retention rules</a>. Google processes information across countries and bases retention on purpose, account settings and legal duties. Basic features work without a purchase.</p>
+<p><strong>Billing diagnostics.</strong> The Google Play Billing Library may send its own diagnostic information directly to Google. Google processes any such data under its own policies. This communication is separate from the subscription checks our server performs.</p>
+<p><strong>What PayGoblin receives.</strong> The app receives subscription information from Google Play and keeps the status details listed in section 2 on your device. For a download under a subscription, our server receives the purchase token from the app and the verification result from Google. It uses them for that check and does not store a separate copy. Play Integrity checks are described separately below.</p>
+<p><strong>Google Play Developer API · Android · Google LLC</strong> · <a href="https://support.google.com/policies/contact/general_privacy_form">Contact</a></p>
+<p>For subscription downloads, our server function sends Google the purchase token and package name to verify entitlement. We do not separately store the token after verification. Subscription downloads require verification.</p>
+<p><strong>Google Play Integrity · Android · Google LLC</strong> · <a href="https://support.google.com/policies/contact/general_privacy_form">Contact</a></p>
+<p>For previews and downloads of premium packs and for access code redemption, our server sends the integrity token and package name to Google for the checks in section 5. These features require the checks.</p>
+<p><strong>Google AdMob · Google LLC · Android vc18 internal test only</strong> · <a href="https://support.google.com/policies/contact/general_privacy_form">Contact</a></p>
+<p>When requesting or displaying ads, the advertising SDK may transmit advertising and device information from section 4 to Google from your device. Google may process data for its own ad delivery, measurement and security purposes. See section 9 for ad choices and their limits.</p>
+<p><strong>Google UMP · Google LLC · Android vc18 internal test only</strong> · <a href="https://support.google.com/policies/contact/general_privacy_form">Contact</a></p>
+<p>When preparing a banner, UMP checks which notices apply and the consent status. It may process request data and consent choices. Available options vary by region and settings. Neither advertising SDK is included in iOS 1.0.</p>
+<p id="email-transfer"><strong>Google Workspace · Hosted support email</strong> · <a href="https://support.google.com/policies/contact/general_privacy_form">Google contact</a></p>
+<p><strong>Email processing outside Korea.</strong> Google Workspace is not used to sign in to PayGoblin. When you send an email, Google may process the sender address and display name, subject, message and attachments outside Korea for delivery, storage and replies through Gmail. Please leave out pay details, passwords, payment information, Korean resident registration numbers and personal credit information, including in attachments. For app or purchase support and privacy requests, email <a href="mailto:hello@paygoblin.app" dir="ltr">hello@paygoblin.app</a>. For general inquiries and partnerships, email <a href="mailto:contact@paygoblin.app" dir="ltr">contact@paygoblin.app</a>. One address is an alias of the other. Both reach the same mailbox, with no automatic forwarding to an external mailbox.</p>
+<p><strong>Feedback and voice suggestions.</strong> On iOS, Send Feedback opens your mail app with our address and a general subject. You write your message. PayGoblin does not automatically insert the app version, iOS version, language or other device details. If you suggest voice lines, your own text and the situation you select may appear in the draft. Android or earlier test versions may include the app version, operating system version and language. PayGoblin does not automatically add your earnings, work schedule, goals or a unique device identifier. You can edit the draft or discard it. PayGoblin does not transmit the draft to us. We receive your email only if you send it. Your mail provider may sync drafts according to your settings.</p>
+<p>We use Business Starter with direct billing in South Korea. The <a href="https://cloud.google.com/terms/google-entity">standard Google Workspace contracting entity</a> is Google Asia Pacific Pte. Ltd. This plan does not offer a choice of data region. The contract basis in this section covers only email processing necessary to enter into or perform a contract with you.</p>
+<p>Sending an email does not by itself constitute separate consent to an international transfer. For app support you can also call <a href="tel:+821040750759">+82 10 4075 0759</a>. Google may also process email outside Korea when you contact us to object to a transfer or exercise your privacy rights. You can avoid this email processing by choosing not to send a message. We cannot reply by email in that case.</p>
+<p>Under <a href="https://workspace.google.com/terms/dpa_terms.html">section 10.1</a>, processing may take place in countries where Google or its subprocessors operate facilities. The <a href="https://workspace.google.com/terms/subprocessors/">Workspace core services list</a> includes data center operations in Belgium, Canada, Chile, Denmark, Finland, Ireland, Japan, Mexico, the Netherlands, Singapore, Taiwan and the US. This list distinguishes facility operation from support access and does not locate a particular message. <a href="https://datacenters.google/locations/">Google locations</a>. We cannot send an email reply without an address.</p>
+<p>Section 11 sets out our retention periods. During the contract, once we delete customer data beyond our ability to recover it, <a href="https://workspace.google.com/terms/dpa_terms.html">section 6.1 of Google’s processing terms</a> requires action as soon as reasonably practicable and within 180 days of the deletion instruction, subject to legal retention exceptions. This deadline concerns Google’s deletion process. It is separate from our support retention period and the App Attest inactivity period.</p>
+<h2 id="choices">9. Objecting to transfers and requesting restrictions</h2>
+<p><strong>Refusing a transfer.</strong> Review <a href="#email-transfer">how email is processed abroad</a>, then contact <a href="mailto:hello@paygoblin.app" dir="ltr">hello@paygoblin.app</a> and specify the feature or transfer concerned. A request does not immediately block device traffic. Avoiding an online feature prevents requests triggered by your use of it. Automatic store checks may still occur. On Android and earlier iOS test builds, the app may restore a missing catalog for an existing premium pack. Android may also renew a pass nearing expiry (section 5).</p>
+<p><strong>Your options.</strong> Using built-in audio on iOS does not require sending data to our content servers. Purchases, restoration and current entitlement checks may need a connection to Apple. On Android and earlier iOS test builds, catalog refreshes, previews and protected downloads need internet access. You can avoid a hosting request by not opening that page. The page will then be unavailable. Disconnecting does not erase existing records. See <a href="#delete">section 11</a> for restriction and deletion requests. Cancel subscriptions separately in the store.</p>
+<p><strong>Android vc18 internal test ad choices.</strong> Where available, change privacy choices under Ads and subscription in app settings. Resetting the Android advertising ID creates a new ID. Deletion restricts use of the existing ID. Declining personalized ads may still allow ad requests and IP transmission.</p>
 <h2>10. Children</h2>
-<p>PayGoblin is meant for working adults 18 and older. It isn't directed at children.</p>
-
-<h2>11. For users in South Korea</h2>
-<p class="scope">This section applies to users in South Korea, under Korea's Personal Information Protection Act and related laws.</p>
-<h3>Transfer of personal information abroad</h3>
-<div class="card"><h4>Google LLC</h4><dl><dt>Recipient (contact)</dt><dd>Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA (<a href="https://support.google.com/policies/contact/general_privacy_form">privacy inquiry form</a>)</dd><dt>Country</dt><dd>United States and Google's other locations</dd><dt>Items</dt><dd>Section 4 items for AdMob, Play Billing and Play Integrity</dd><dt>When and how</dt><dd>Over the network (HTTPS) when an ad is shown, a purchase is made, or a paid voice feature is used</dd><dt>Purpose</dt><dd>Ads, payments, app and device integrity checks</dd><dt>Retention</dt><dd>Under Google's policies</dd></dl></div>
-<div class="card"><h4>Supabase Pte. Ltd.</h4><dl><dt>Recipient (contact)</dt><dd>Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapore 049513 (privacy@supabase.com)</dd><dt>Country</dt><dd>Voice files: United States (<span class="nw">AWS us-east-1</span>). Server function: the region closest to the user (may be inside or outside Korea). CDN: worldwide edge locations. Platform logs: according to Supabase, logs used to operate and secure its platform are collected and stored in data centers in the European Union</dd><dt>Items</dt><dd>Section 5 items and section 6 request information</dd><dt>When and how</dt><dd>Over the network (HTTPS) when the app starts online and when a paid voice feature is used</dd><dt>Purpose</dt><dd>Delivering voice files and checking access</dd><dt>Retention</dt><dd>Our function stores nothing; logs as in section 6</dd></dl></div>
-<h3>Your choices about these transfers, by feature, and their effects</h3>
-<ul>
-  <li><strong>Ads (Google AdMob):</strong> while ads are shown in the free version, ad requests send data such as your IP address to Google. Resetting or deleting your advertising ID, or changing ad privacy choices (where shown), changes how ads are personalized but does not stop that transfer. A subscription removes ad requests and so stops this transfer, but it is a paid choice, not a way to refuse transfers in general.</li>
-  <li><strong>Payments (Google Play Billing):</strong> if you don't subscribe, no purchase is made and no purchase token is sent to our server. Everything except paid voice packs and ad removal still works.</li>
-  <li><strong>Paid voice features (Play Integrity and Supabase):</strong> if you don't use paid voice previews, downloads or access codes, no integrity token, purchase token or code is sent. Pay tracking, goals and the built-in goblin voice still work; paid voice packs aren't available.</li>
-  <li><strong>Voice pack list (Supabase):</strong> the app checks the list when it starts online, which sends request information such as your IP address. Using the app offline avoids this; the list isn't updated, and everything else that works offline keeps working.</li>
-</ul>
-<h3>Records kept under law</h3>
-<p>Records of consumer complaints or dispute handling are kept for 3 years under the Act on the Consumer Protection in Electronic Commerce, and then deleted. General inquiry emails are deleted within 1 year after we handle them.</p>
-<h3>Your rights and our Privacy Officer</h3>
-<p>You can ask us to access, correct, delete or stop processing your personal information by emailing our Privacy Officer (see <a href="#delete">Asking us to delete data</a>). Data kept only on your phone can be deleted in the app (section 7).</p>
-<p>Privacy Officer: 이승화 · <a href="mailto:damos086@gmail.com">damos086@gmail.com</a></p>
-
+<p>PayGoblin is designed primarily for people aged 18 and over and is not directed at children.</p>
+<h2>11. Your rights and information for users in South Korea</h2>
+<h3 id="delete">Rights and deletion requests</h3>
+<p>You, your legal representative or an authorized agent can request access, correction, deletion or suspension of processing by email. Read the <a href="#email-transfer">international email notice</a> before writing to <a href="mailto:hello@paygoblin.app" dir="ltr">hello@paygoblin.app</a>. On iOS, the policy is available at the bottom of Settings → Subscription and on the subscription and support plan screen. Send Feedback opens a draft. Send the email to submit the request. To request deletion of a server record, tell us which service or feature the request concerns.</p>
+<p><strong>Withdrawal, objection and suspension.</strong> If we rely on consent, you can withdraw it by identifying the use. We will promptly stop the use based on that consent. If we rely on legitimate interests, you can object by identifying the processing and your circumstances. We will assess your objection. You may separately request suspension of all or part of the processing, including where we did not rely on consent.</p>
+<p><strong>Finding a record.</strong> Describe the action you want. Include the platform, feature, approximate time and time zone if available. For an email inquiry, writing from the original address helps. There is no PayGoblin account linking your email to a log or App Attest key. We check which records we can safely locate and request only the additional information needed to match them or verify identity or authority. Do not send passwords, key files, purchase tokens or card numbers.</p>
+<p>We act on records we can verify as required by law. If we cannot safely match a record, must keep it by law or otherwise have to limit your request, we explain why and what you can do next. You can ask for a review at the same address. The schedules in sections 5 and 6 continue to apply to unmatched records. A request to delete personal data does not cancel your subscription. Cancel it separately through your store.</p>
+<p>We keep the sender address, message and attachments only as needed to respond and follow up. We delete them promptly when no longer needed and at the latest within one year of resolution. This is our internal limit.</p>
+<p>Where we are required to keep records under Article 6 of Korea’s Electronic Commerce Consumer Protection Act and Article 6 of its Enforcement Decree, the periods are six months for representations and advertising, five years each for contracts or withdrawals and for payments or supply, and three years for consumer complaints or dispute resolution. We retain only necessary record details such as transaction references, products, dates, amounts, supply or withdrawal details, contact information, complaints and resolutions. Contact us under section 13 to inspect or copy transaction records.</p>
 <h2>12. Changes</h2>
-<p>If the way the app handles data changes, we'll update this page and the effective date above.</p>
-
+<p>When our practices change, we will update this page and indicate the effective date.</p>
+<p>You can request a previous version using the contact in section 13.</p>
 <h2>13. Contact</h2>
-<p>Oddmint Studio · <a href="mailto:damos086@gmail.com">damos086@gmail.com</a></p>
+<p>Oddmint Studio · Privacy officer 이승화 · <a href="#email-transfer">Email processing outside Korea</a> · <a href="mailto:hello@paygoblin.app" dir="ltr">hello@paygoblin.app</a></p>
 </section>
 
 <hr>
@@ -165,130 +212,166 @@
 <section id="ko" lang="ko">
 <nav class="lang"><a href="#en">English</a> | <a href="#ko">한국어</a></nav>
 <h1>페이고블린 개인정보 처리방침</h1>
-<p class="meta">오드민트 스튜디오 · 시행일: 2026년 12월 11일 · Android용 페이고블린(<code>com.paycheckapp.app</code>)</p>
-<p>이 방침은 페이고블린이 어떤 데이터를 다루고, 어디로 보내며, 어떻게 지울 수 있는지 설명합니다. 영어판이 원문이며 한국어판은 같은 내용입니다.</p>
+<p class="meta">Oddmint Studio · iOS 1.0 (13) 및 Android 정식판 · 광고 없음 · 시행일 2026년 12월 23일</p>
+<p><strong>이번 변경 사항.</strong> iOS 내장 음성과 Android 온라인 기능을 구분하고, 이전 시험 기록의 보관 기준과 개인정보 삭제 요청 방법을 안내합니다.</p>
+<p>이용하는 서비스에 따라 처리되는 정보가 다릅니다. iOS 정식판은 A와 B, 외부 페이지 방문과 문의는 C와 D를 참조하세요.</p>
+<nav aria-label="서비스별 요약과 목차" id="ko-services">
+<table class="summary"><caption>서비스별 요약과 목차</caption><thead><tr><th scope="col">바로가기</th><th scope="col">처리 요약</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#ko-ios">A. iOS 앱</a></th><td>급여와 설정은 기기에서 관리합니다. 음원은 앱에 포함됩니다.</td></tr>
+<tr><th scope="row"><a href="#ko-apple">B. Apple 결제 및 구독</a></th><td>Apple이 결제를 처리하고 앱은 기기에서 구독 권한을 확인합니다.</td></tr>
+<tr><th scope="row"><a href="#ko-web">C. 홈페이지 및 정책 페이지</a></th><td>외부 브라우저에서 페이지를 열면 호스팅 업체가 접속 정보를 처리합니다.</td></tr>
+<tr><th scope="row"><a href="#ko-mail">D. 고객지원·제휴·권리 행사 이메일</a></th><td>직접 보낸 문의와 첨부파일을 Google Workspace에서 처리합니다.</td></tr>
+<tr><th scope="row"><a href="#ko-android">E. Android 앱</a></th><td>Google Play에서 구독 상태를 확인하며, 기능에 따라 서버에 콘텐츠를 요청합니다.</td></tr>
+<tr><th scope="row"><a href="#ko-tests">F. 이전 시험 버전</a></th><td>서버를 사용한 iOS 시험판 기록과 Android 내부 테스트 기록에는 별도 기준이 적용됩니다.</td></tr>
+</tbody></table></nav>
+<p><a href="#ko-transfers">국외 이전</a> · <a href="#ko-choices">이전 거부 방법</a> · <a href="#ko-delete">열람·삭제 요청</a></p>
+<h2 class="area" id="ko-ios">A. iOS 앱</h2>
+<p>회원가입이나 로그인, 은행·금융계좌 연결이 필요하지 않습니다. 급여·근무 일정과 시간·지출·추가 수입·목표·집중 기록·설정과 계산 결과는 기기에서 관리합니다. 당사 앱 서버로 보내지 않으며 광고, 광고 추적이나 선택적 분석에 사용하지 않습니다.</p>
+<p>모든 지원 음성 언어의 무료·유료 음성팩과 미리듣기, 목록과 집중 사운드가 함께 설치됩니다. 재생할 때 별도의 음원 다운로드가 필요하지 않습니다. 이 버전에서는 Supabase 또는 Cloudflare에 음원을 요청하거나 App Attest 인증 기록을 새로 등록하지 않습니다. 당사 서버에서 Apple 거래를 검증하지도 않습니다.</p>
+<p><strong>홈 화면 위젯.</strong> 앱은 기기 안에서 iOS 위젯에 표시할 문구, 목표에 쌓인 금액과 목표액 또는 초과 금액, 진행률과 기준 시각을 전달합니다. 목표 금액 숨김을 설정하면 전달하는 표시값에서 금액을 가립니다. 위젯은 운영체제의 갱신 시점에 따라 이전 내용이 보일 수 있습니다.</p>
+<p><strong>삭제와 백업.</strong> 설정 → 데이터 → 모든 데이터 지우기는 기기의 앱 데이터베이스에서 설정과 구독 권한 캐시를 포함한 저장 정보를 지웁니다. 위젯을 홈 화면에서 제거해도 앱 데이터는 유지됩니다. 기기 설정에 따라 iCloud나 컴퓨터에 백업된 사본은 따로 관리해야 합니다. 앱 삭제와 앱 정리하기의 차이는 제7항에서 설명합니다.</p>
+<a class="back" href="#ko-services">서비스별 목차로 돌아가기</a>
+<h2 class="area" id="ko-apple">B. Apple 결제 및 구독</h2>
+<p>App Store에서 월간 자동 갱신 구독을 구매합니다. Apple이 체험 자격을 판단하며, 구매 화면에 제시된 조건이 적용됩니다. StoreKit 2로 기기에서 검증한 유효한 구독 권한이 있어야 유료 음성을 사용할 수 있습니다. 가입·복원·갱신, 구독 상태와 상품·스토어 국가를 확인할 때 기기가 Apple과 통신할 수 있습니다.</p>
+<p>앱에는 상품 ID, 구독 상태, 확인 시각, 만료일과 갱신일, 자동 갱신 여부가 기기에 저장됩니다. 이 상태 기록에 거래 ID나 서명된 거래 원문을 저장하지 않습니다. 당사 서버로도 보내지 않습니다. 당사는 Apple 계정 이메일·이름·카드번호·결제수단을 받지 않습니다.</p>
+<p>구매한 Apple 계정으로 로그인한 뒤 앱에서 ‘구매 복원’을 선택하세요. 구독은 iOS 설정 → 본인 이름 → 구독 → PayGoblin에서 해지합니다. 앱이나 기기 데이터를 지워도 구독은 취소되지 않습니다. Apple의 자체 처리에는 <a href="https://www.apple.com/kr/legal/privacy/kr/">Apple 개인정보 처리방침</a>이 적용됩니다.</p>
+<a class="back" href="#ko-services">서비스별 목차로 돌아가기</a>
+<h2 class="area" id="ko-web">C. 홈페이지 및 정책 페이지</h2>
+<p><strong>paygoblin.app.</strong> Cloudflare Pages와 Pages Functions가 페이지 전송과 보안을 위해 IP 주소와 요청 경로 등을 처리합니다. 공개 중인 소개·고객지원 페이지는 웹 음성 체험과 분리되어 있으며, 방문자를 D1 누적 집계에 넣지 않습니다.</p>
+<p><strong>비공개 웹 음성 체험.</strong> 브라우저에서 음성을 재생할 때 중복 집계를 막기 위해 임의의 브라우저 식별값을 사용합니다. 브라우저에 식별값과 집계 완료 표시를 저장하며, 집계 함수는 식별값의 해시를 D1에 저장하고 누적 수를 관리합니다. 해시는 중복 집계를 막기 위해 유지하며 매일 초기화하지 않습니다. 집계 테이블에 IP·급여·이메일·선택한 감정을 저장하지 않습니다. 브라우저 데이터를 지워도 이전 집계 기록은 남을 수 있습니다.</p>
+<p><strong>GitHub Pages.</strong> 이 방침과 이용약관을 열면 GitHub가 보안 목적으로 방문자의 IP를 기록합니다. 홈페이지와 정책 페이지의 접속 기록은 iOS 내장 음성을 재생할 때 생성되는 정보에 포함되지 않습니다. <a href="#ko-web-processing">웹 호스팅과 처리 지역</a></p>
+<a class="back" href="#ko-services">서비스별 목차로 돌아가기</a>
+<h2 class="area" id="ko-mail">D. 고객지원·제휴·권리 행사 이메일</h2>
+<p>앱·구매 지원과 개인정보 권리 행사는 hello@paygoblin.app, 일반 문의와 제휴는 contact@paygoblin.app으로 받습니다. 외부 메일 앱에서 발송하면 발신자명과 이메일 주소, 제목·문의 내용·첨부파일을 수신하여 답변과 후속 처리에 이용합니다. 보내실 내용은 직접 작성하고 발송 전에 확인해 주세요. 급여·목표 금액, 결제정보나 비밀번호를 보내지 마세요.</p>
+<p>일반 문의는 필요가 끝나면 삭제하며 처리 완료 후 최대 1년까지만 보관합니다. 법정 보존 대상은 제11항에 따릅니다. 메일을 보내면 해외에서 처리될 수 있습니다. 자발적으로 보냈다는 이유만으로 별도의 국외 이전 동의를 받은 것으로 보지 않습니다. <a href="#ko-email-transfer">수신·국외 처리와 거부 방법</a> · <a href="#ko-delete">열람·정정·삭제·처리정지 등 요청</a></p>
+<a class="back" href="#ko-services">서비스별 목차로 돌아가기</a>
+<h2 class="area" id="ko-android">E. Android 앱</h2>
+<p>급여 계산과 기본 고블린 음성은 기기에서 이용합니다. 일반적인 최초 실행 시 Supabase에서 음성팩 목록이나 공지를 자동으로 조회하지 않습니다. 앱을 시작하거나 앱으로 돌아올 때는 Google Play에서 구독 상태를 확인합니다. 기능별 서버 요청과 자동 통신 예외, Google의 정보 처리는 제5항과 제8항에서 설명합니다. Android 정식판에는 광고가 없습니다.</p>
+<a class="back" href="#ko-services">서비스별 목차로 돌아가기</a>
+<h2 class="area" id="ko-tests">F. 이전 시험 버전</h2>
+<p>이전 iOS 시험판은 음성 요청과 인증에 서버를 사용했습니다. 구독으로 전체 음성팩을 받을 때 서버가 서명된 거래를 검증하고 Apple에 거래 ID를 보냈습니다. 업데이트로 기존 접속 로그와 App Attest 기록이 지워지지 않습니다. 실행 가능한 시험판은 다시 접속할 수 있습니다.</p>
+<p>키는 마지막 사용 후 180일을 초과하면 매일 정리 대상이 됩니다. 인증값의 유효기간은 10분이며 실제 기록 정리는 별도로 진행합니다. API·DB 로그의 기본 보관 기간은 7일입니다. 백업과 그 밖의 로그는 제5~8항에 따릅니다. Android vc18의 광고 관련 설명은 해당 내부 테스트 참여자에게만 적용됩니다.</p>
+<a class="back" href="#ko-services">서비스별 목차로 돌아가기</a>
+<h2 class="detail-start" id="ko-details">처리 항목과 법적 근거, 보관 및 권리 행사 세부 사항</h2>
+<h2>1. 적용 범위</h2>
+<p>페이고블린은 회원가입이나 로그인 없이 사용할 수 있습니다. 급여 계산은 기기에서 이루어집니다. iOS와 Android 정식 출시 버전에는 광고가 없습니다. 이용자가 직접 보낸 이메일은 제8·11항에 따라 별도로 처리합니다.</p>
+<p class="scope"><strong>iOS 정식 출시 버전.</strong> 지원하는 모든 음성 언어의 무료·유료 음성팩과 미리듣기, 목록과 집중 사운드가 앱에 포함됩니다. 이 콘텐츠를 열거나 재생할 때 오드민트 스튜디오의 콘텐츠 서버에 접속하지 않습니다. 유료 음성은 기기에서 StoreKit 2로 유효한 구독 권한을 확인한 뒤 이용할 수 있습니다. 외부 웹페이지를 열거나 이메일을 보내는 경우에는 제8항의 설명이 적용됩니다. Android 및 이전 iOS 시험 버전의 서버 처리는 아래에서 구분합니다.</p>
+<h2>2. 기기에 저장하는 정보</h2>
+<p><strong>급여와 목표.</strong> 급여액·급여 유형·통화, 근무시간·일정·달력 변경, 고정 지출 등 지출 정보, 추가 수입, 목표 이름·금액, 저축 목표와 월별 실적은 기기에 저장합니다. 이 정보와 실시간 급여 계산 결과는 당사 앱 서버로 전송하지 않습니다.</p>
+<p><strong>음성 설정.</strong> 언어·화면·음성팩 선택은 기기에 저장합니다. iOS에서는 선택한 위로받기 카드를 저장하지 않습니다. 음성팩을 선택해도 팩 ID나 음성 언어를 당사 서버에 보내지 않습니다. Android에서는 음성팩을 내려받을 때 팩 ID와 언어를 서버에 보내며 요청 경로가 접속 기록에 남을 수 있습니다(제6항).</p>
+<p>Android에서는 상품, 구독 상태, 자동 갱신 여부, 확인 시각을 기기에 저장합니다. 접근 코드를 입력한 경우 이용권 갱신을 위해 입력한 코드, 발급된 이용권과 만료 시각도 기기에 저장됩니다. iOS 기기에는 상품 ID, 구독 상태, 확인 시각, 만료일·갱신일과 자동 갱신 여부를 저장합니다. 이 구독 상태 기록에는 서명된 거래 정보와 거래 ID를 저장하지 않습니다. iOS에서는 Apple 인앱 구독을 통해서만 유료 음성팩을 이용할 수 있습니다. iOS 앱은 접근 코드 입력·교환, 코드 이용권을 통한 유료 콘텐츠 이용 및 해당 이용권 자동 갱신을 지원하지 않습니다. 이전 iOS 시험 버전에 사용한 서버도 iOS App Attest 인증 경로에서 코드 교환과 이용권 기반 다운로드를 차단합니다.</p>
+<h2>3. 기기 백업</h2>
+<p><strong>iOS.</strong> 설정에 따라 급여와 설정 등 기기에 저장한 앱 데이터가 iCloud나 컴퓨터 백업에 포함될 수 있습니다. 내장 음원은 앱 설치 파일의 일부입니다. 이전 시험판에서 내려받은 파일은 기존 백업에 남아 있을 수 있습니다. 기기에서 정보를 지워도 기존 백업 사본까지 지워지지는 않을 수 있습니다. iCloud 설정이나 백업한 컴퓨터에서 관리하세요.</p>
+<p><strong>Android.</strong> Google 백업 설정에 따라 앱 데이터베이스, 급여, 근무시간, 목표 정보, 접근 코드, 이용권, 구독 상태와 내려받은 음성 파일이 백업되어 다른 기기에서 복원될 수 있습니다. 임시 캐시 파일은 제외됩니다. 기기의 백업 설정에서 관리하세요. 두 플랫폼 모두 운영체제 백업은 당사 앱 서버로 전송되지 않습니다.</p>
+<h2>4. 광고와 개인정보 처리 근거</h2>
+<p><strong>iOS 1.0</strong>에는 광고가 없습니다. Google Mobile Ads SDK와 Google UMP SDK를 바이너리에 포함하지 않습니다. 광고를 요청하거나 광고 식별자(IDFA)를 수집하지 않으며, 광고 목적의 추적이나 앱 추적 투명성(ATT) 권한 요청도 하지 않습니다. 분석·추적 SDK도 포함하지 않습니다.</p>
+<p><strong>Android.</strong> 무료 이용자와 구독자 모두 광고가 없습니다. Google Mobile Ads와 UMP를 제외했으며 광고 SDK 초기화, 광고 ID 권한 요청, 광고 요청, 광고 식별자 수집, 광고 목적 추적 및 광고·광고 동의 관리를 위한 국외 이전을 하지 않습니다. 서비스 및 보안 관련 처리는 제5~8항에서 안내합니다.</p>
+<p><strong>Android vc18 내부 테스트 참여자 안내.</strong> 내부 테스트 빌드에서는 Google LLC의 AdMob(Google Mobile Ads SDK)과 User Messaging Platform(UMP)을 이용해 배너 광고를 표시하고 광고 관련 동의를 관리합니다. 광고 제공·측정, 부정 이용 방지, 진단 및 동의 관리를 위해 광고 ID, IP 주소와 이를 바탕으로 한 대략적 위치, 기기·앱 정보, 광고 상호작용, 진단 정보 및 동의 선택이 처리될 수 있습니다. 급여와 목표 정보는 광고 SDK에 제공하지 않습니다. 테스트 중 생성된 기록이 남아 있다면 수집 당시의 보관·삭제 기준을 따릅니다.</p>
+<p><strong>iOS 정식 출시 버전.</strong> 기본 음성과 미리듣기는 기기에서 재생합니다. 유료 음성은 StoreKit에서 이용 권한이 확인되면 재생할 수 있습니다. 앱은 구독 확인을 위해 서명 거래나 거래 ID를 당사 서버에 전송하지 않습니다. 웹페이지 열람 및 이메일 문의는 별도입니다.</p>
+<p><strong>Android와 서버를 사용한 이전 iOS 시험 버전.</strong> 아래 ①~⑤는 이들 버전의 콘텐츠 전달과 인증에 관한 설명입니다. 음성 요청을 처리한 뒤에도 일부 기록이 보안과 장애 대응을 위해 남습니다. 광고, 추적 또는 청취 행동 분석에 이용하지 않습니다.</p>
+<p><strong>국내에서 별도 동의 없이 처리하는 항목과 근거.</strong> 개인정보 보호법 제15조 제1항 제4호는 계약 이행 또는 계약 체결 과정에서 이용자가 요청한 조치에 필요한 범위에 적용합니다. 같은 항 제6호는 당사의 정당한 이익과 상당한 관련이 있고 합리적인 범위 안에서 필요한 처리로서 그 이익이 이용자의 권리보다 명백히 우선하는 때에 한해 적용합니다. 국외 이전의 근거는 제8항에서 별도로 설명합니다.</p>
+<p><strong>① 음성 콘텐츠 제공 · 제4호.</strong> 목록·미리듣기·파일을 기기에 보내기 위해 요청 처리 중 IP 주소와 요청 경로를 사용하고, 필요한 경우 팩 ID·언어·버전으로 해당 콘텐츠를 찾습니다. 전달 후 남는 접속 기록은 아래 ④·⑤와 제6항을 따릅니다.</p>
+<p><strong>② 유료 구독 검증 · 제4호.</strong> 이전 iOS 시험 버전에서 구독으로 음성팩 전체를 내려받을 때 이용 권한을 확인하기 위해 서버가 서명된 거래 정보를 검증하고 Apple에 거래 ID를 보냅니다. Android에서 구독으로 유료팩을 내려받을 때는 당사 서버가 패키지명과 구매 토큰으로 Google Play에 이용 권한을 확인합니다. 당사 서버는 검증에 필요한 동안만 해당 값과 응답을 처리하고 별도로 저장하지 않습니다. 기기의 구독 상태와 스토어 자체 기록은 별개입니다(제2·5·8항).</p>
+<p><strong>③ 앱 인증 및 요청 재사용 방지 · 제6호.</strong> 위조된 요청이나 이전 인증값을 다시 이용한 요청으로부터 콘텐츠를 보호합니다. 이전 iOS 시험 버전은 Apple로 정상 앱에서 보낸 요청인지 확인합니다. 서버는 이후 서명을 검증하고 요청 재사용을 막기 위해 키 ID·공개키·실행 환경·서명 카운터·관련 날짜를 보관합니다. 마지막 사용 후 180일을 초과하면 정기 삭제 대상이 됩니다. 일회용 인증값의 유효기간은 10분이며 사용한 인증값의 ID와 만료 시각은 별도로 정리합니다. Android는 요청 시 Play Integrity 토큰과 판정을 확인합니다. 세부 처리와 백업 기준은 제5·6항을 참조하세요.</p>
+<p><strong>④ 부정 이용 방지 · 제6호.</strong> 자동화된 대량 요청과 무단 다운로드를 막기 위해 인프라 보안 시스템이 IP 주소, 요청 경로·ID·시각, TLS 특성과 봇 방지 점수를 처리합니다. 접속 과정에서 통신사와 IP 기반 추정 위치가 자동으로 기록될 수도 있습니다(제6항). API·DB 로그는 기본 7일이며 보안·함수 로그는 제6·8항의 별도 기준을 따릅니다.</p>
+<p><strong>⑤ 서버 보안과 장애 대응 · 제6호.</strong> 요청 ID·경로·시각, 상태 코드, 처리 시간, 거절 사유와 오류 분류는 실패한 요청의 원인을 찾고 공격 확산을 막아 서비스를 복구하는 데 쓰입니다. 요청 ID로 거절 사유와 해당 요청을 연결할 수 있습니다. API·DB 로그는 기본 7일, 그 밖의 인프라 기록은 제6·8항을 따릅니다.</p>
+<p><strong>⑥ 이용자 문의 처리.</strong> 이용 중 문제 해결이나 구매 관련 요청, 계약 전 요청한 조치를 위해 발신자명·회신 주소·제목·문의 내용·관련 첨부파일을 사용합니다(제4호). 그 밖의 일반 문의는 위 제6호의 요건을 충족하는 범위에서 답변과 필요한 후속 대응에 한해 처리합니다. 일반 문의는 필요가 끝나면 지체 없이, 늦어도 처리 완료 후 1년 이내에 삭제합니다. 법정 권리 요청 처리와 의무 보존 대상인 거래·분쟁 기록 관리는 법령상 의무에 따릅니다(제15조 제1항 제2호, 제35~38조 및 아래 제11항).</p>
+<p><strong>선택 사항과 동의.</strong> 정식 출시 버전에서는 선택적 분석이나 광고를 목적으로 정보를 수집하지 않습니다. 고객지원 이메일은 원하는 경우에만 보내면 됩니다. 이용약관 동의를 별도 목적의 개인정보 처리 동의로 보지 않습니다. 과거 Android 내부 광고 테스트는 제9항, 이의 제기·해당되는 동의의 철회 등 권리 행사는 <a href="#ko-delete">제11항</a>에서 안내합니다.</p>
+<h2>5. 결제, 음성팩 및 앱 인증</h2>
+<p><strong>스토어 결제.</strong> Apple과 Google은 해당 스토어에서 구매·체험·결제·갱신·복원을 처리합니다. 페이고블린은 카드번호를 받지 않습니다. iOS 앱은 Apple 계정 이메일·이름·결제수단을 받지 않으며 appAccountToken을 사용하지 않습니다.</p>
+<p><strong>iOS 정식 출시 버전.</strong> 앱에 내장된 콘텐츠를 사용하며 이전에 내려받은 온라인 목록이나 App Attest 인증 기록을 다시 읽지 않습니다. 서버에서 음성팩이나 공지를 받지 않고 당사 Supabase 프로젝트와 voice-access 함수를 호출하지 않습니다. App Attest 키를 새로 생성·등록하거나 인증하지 않으며, 당사 서버에 Apple 거래 검증을 요청하지 않습니다. 이 버전에서는 앱 내 FAQ가 표시되지 않습니다.</p>
+<p><strong>iOS 정식판과 Apple의 통신.</strong> 앱은 시작·복귀 시와 주기적으로 StoreKit에서 구독 상태를 확인할 수 있습니다. 처음 홈에 들어갈 때 상품과 스토어 국가를 조회할 수 있습니다. 구매·복원과 최신 권한 확인 시 Apple과의 인터넷 연결이 필요할 수 있습니다. 당사 서버에서 거래 ID로 구독 상태를 다시 조회하지 않습니다.</p>
+<p><strong>Android의 콘텐츠 요청.</strong> 샵에 들어가거나 유료 음성 이용에 목록이 필요할 때 Supabase에서 음성팩 목록을 조회합니다. 공지와 FAQ는 각각 해당 화면에 들어갈 때, 집중 사운드 목록은 일 집중 화면에 들어갈 때 조회합니다. 이런 요청과 미리듣기·다운로드 과정에서 제6항의 접속 기록이 남을 수 있습니다.</p>
+<p><strong>Android의 자동 요청 예외.</strong> 앱 시작 시와 백그라운드 작업에서는 일반적으로 저장된 목록이나 내장 목록을 사용합니다. 이미 유료팩을 사용 중인데 저장된 목록이 없으면 앱 화면이 열릴 때 목록 복구를 위해 한 번 자동 조회할 수 있습니다. 접근 코드로 발급받은 이용권의 만료가 가까워지면 자동으로 갱신을 요청할 수 있습니다.</p>
+<p><strong>Android의 Google Play 통신.</strong> 앱을 시작하거나 앱으로 돌아올 때 Google Play Billing을 통해 구독 상태를 확인합니다. Google Play에서 상품 정보와 스토어 국가를 확인할 수도 있습니다. 이 과정은 Supabase 콘텐츠 조회와 별개입니다. 결제 라이브러리의 진단 통신과 구매 검증은 제8항에서 구분해 설명합니다.</p>
+<p><strong>이전 iOS 시험 버전 전용.</strong> 샵 목록, 미리듣기, 다운로드, 집중 사운드, 공지·FAQ 요청으로 접속 기록이 남을 수 있었습니다. 유료팩 사용 중에 저장 목록이 없으면 앱 화면이 열릴 때 목록을 한 번 자동 조회할 수 있었습니다.</p>
+<p><strong>Android의 Play Integrity 인증.</strong> 유료 음성팩의 미리듣기는 무료입니다. 유료팩을 미리 듣거나 내려받을 때 당사 서버에 팩 이름, 음성 언어, 버전 및 Play Integrity 토큰을 보냅니다. 미리듣기에는 구매 토큰을 보내지 않습니다. 구독 다운로드에는 구매 토큰을, 접근 코드 이용권을 통한 다운로드에는 이용권을 추가로 보냅니다. 접근 코드를 이용권으로 교환할 때는 입력한 코드와 Play Integrity 토큰을 당사 서버에 보내 인증합니다.</p>
+<p>Google Play Integrity는 요청 해시, 앱·기기 증명 정보와 Play 라이선스 상태 등을 처리합니다. 서버는 Google의 판정으로 최근 10분 이내 해당 요청의 출처와 무결성을 확인합니다. 유효한 구독 또는 이용권을 확인하면 10분간 유효한 다운로드 링크를 제공합니다. 발급 코드의 해시를 서버 설정에 보관하며 입력한 코드 자체는 서버에 저장하지 않습니다. 유효한 코드에 발급한 서명 이용권은 7일간 유효하며 코드가 유효한 동안 갱신할 수 있습니다.</p>
+<p><strong>이전 iOS 시험 버전에서만 사용하는 인증.</strong> 앱 인증과 부정 사용 방지를 위해 Apple App Attest를 사용합니다. 서버에는 키 ID, 공개키, 실행 환경, 서명 카운터, 생성일 및 마지막 사용일을 기록합니다. 마지막 사용 시각은 최초 등록 시 등록 시각으로 설정하며, 요청 서명을 정상적으로 검증할 때마다 갱신합니다. 마지막 사용 시각부터 180일을 초과한 해당 키 기록 전체가 삭제 대상이 됩니다. 인증 요청에 쓰는 일회성 값(challenge)은 10분간 유효하며, 재사용 방지를 위해 사용한 인증값의 ID와 만료 시각을 기록합니다. 만료 즉시 기록이 삭제되는 것은 아닙니다. 삭제 대상 키와 만료된 인증값 기록을 정리하는 작업은 매일 한국 시간 12시 17분(UTC 03:17)에 실행되도록 예약되어 있습니다. 새 키 등록 시에도 삭제 대상 키를 정리하고, 인증값 사용 처리 시에도 만료 기록을 정리합니다. 실제 삭제 시점은 정리 작업의 성공 여부에 따라 달라집니다. 백업 보관은 제6항을 참조하세요.</p>
+<p><strong>이전 iOS 시험 버전의 유료팩 미리듣기와 다운로드.</strong> 앱은 팩 ID·음성 언어·버전·요청 시각·키 ID와 요청 서명값을 당사 서버에 보냅니다. 최초 키 등록 시에는 키 ID, 일회성 인증값과 Apple의 증명 정보를 보냅니다. 서버에 키 기록이 남아 있지 않으면 새 키를 등록하고 한 번 다시 요청할 수 있습니다. 이미 받은 파일을 재생하는 것만으로는 마지막 사용 시각이 갱신되지 않습니다. 전체 다운로드 시 추가로 하는 구독 확인은 제8항에 설명합니다.</p>
+<p>이전 iOS 시험 버전의 미리듣기에서는 App Attest를 사용하며 서명된 구매 거래 정보는 보내지 않습니다. 이 시험 버전에서만 구독으로 전체 음성팩을 내려받을 때 서명된 거래 정보를 당사 서버로 전송합니다. 구매 복원은 StoreKit을 통해 이루어집니다.</p>
+<h2>6. 서버 접속 기록과 보관</h2>
+<p class="scope">이 항의 앱 서버 기록은 Android와 서버를 사용한 이전 iOS 시험 버전에 관한 내용입니다. iOS 정식 출시 버전에서 내장 콘텐츠를 이용할 때 이 기록은 새로 생성되지 않습니다. 외부 웹페이지 방문과 고객지원 메일은 제8항을 참조하세요.</p>
+<p><strong>인프라 접속 기록.</strong> Android 및 이전 iOS 시험 버전에서 Supabase와 Cloudflare를 거치는 온라인 요청에서 콘텐츠 전송과 보안을 위해 사전 익명화되지 않은 IP 주소, User-Agent, 요청 경로·시각, 응답 상태 코드와 요청 ID가 기록됩니다. 요청 방식, 처리 시간, 앱·운영체제 버전도 포함될 수 있습니다. Supabase Storage 로그에는 IP 주소와 음성팩·언어를 알 수 있는 요청 경로가 남습니다. 서버 함수(Edge Functions) 요청 로그에는 IP 주소, IP로 추정한 도시·우편번호, 통신사, JA3·JA4 지문과 봇 점수가 기록됩니다. 확인한 API 게이트웨이 로그에는 우편번호가 없었습니다. Cloudflare는 IP로 국가와 지역도 추정합니다. GPS로 측정한 위치가 아닙니다. 이전 iOS 시험 버전의 User-Agent에는 앱 빌드 번호가 포함될 수 있습니다. 당사는 이렇게 기록된 도시·우편번호·통신사·iOS 빌드 번호를 별도로 활용하지 않습니다.</p>
+<p><strong>보안과 요청 이력.</strong> 인프라에서 TLS 지문(JA3/JA4)과 Cloudflare 보안 점수 등 봇 방지 정보를 자동으로 처리·기록하며, 당사는 이를 별도 분석 목적으로 사용하지 않습니다. 요청 경로에는 음성팩 ID와 음성 언어가 포함될 수 있습니다. 보관 중인 IP와 User-Agent를 조합하면 음성팩 요청 이력을 재구성할 수 있고, 같은 요청 ID로 접속 정보와 접근 거절 사유를 연결할 수 있습니다. 파일 요청만으로 실제 재생 여부나 위로받기 카드 선택을 알 수는 없습니다. App Attest 키와 IP를 직접 연결하는 공통 식별자는 없습니다.</p>
+<p><strong>음성 접근 함수 자체 로그.</strong> voice-access 함수는 접근 거절 사유를 기록할 수 있습니다. 이전 iOS 시험판의 Apple 서버 연결 오류 시에는 정해진 오류 분류만 기록하며 오류 원문과 요청 URL은 기록하지 않습니다. 이 함수의 자체 로그에는 거래 ID, Apple 서명 거래 원문(JWS), 구매 토큰, 인증 코드, 접근 코드 및 요청 본문을 기록하지 않습니다. 위 인프라 접속 로그와는 별개입니다.</p>
+<p><strong>Supabase Pro.</strong> 로그 설정은 All입니다. API 및 데이터베이스 로그의 기본 보관 기간은 7일입니다. 프로젝트 관리 화면에서 조회할 수 있는 기록은 최근 7일분입니다. 이 조회 범위가 7일 후 공급업체 내부의 모든 사본이 영구 삭제됨을 보장하지는 않습니다. 데이터베이스 로그에는 현재 설정상 구조 변경이 기록되며 위의 요청 기록과 구분됩니다. 서버 함수, 파일 전송, 보안·운영 로그의 보관 기준은 다를 수 있습니다. 이 7일이 제5항의 인증 기록이나 모든 백업 사본에 일괄 적용되지는 않습니다.</p>
+<p><strong>복구용 백업.</strong> 기본 데이터베이스를 하루 한 번 백업하고 최근 일일 백업 7개를 보관합니다. 운영 DB에서 지운 App Attest 키 기록과 사용한 인증값 ID·만료 시각이 삭제 전 일일 백업에 삭제 후 최대 7일간 남을 수 있습니다. 백업은 복구 목적으로 접근을 제한하고 보관 주기에 따라 교체합니다. 복원 시 삭제·만료 대상 기록을 재확인해 서비스 재개 전에 다시 제거합니다. 당사 앱 서버로 전송되지 않는 급여·근무시간·목표 정보 및 별도 파일 저장소의 음성 파일 자체는 이 DB 백업에 포함되지 않습니다.</p>
+<h2>7. 삭제, 파기 및 안전조치</h2>
+<p>Android와 서버를 사용하는 이전 iOS 시험 버전에서는 당사 서버와의 통신을 암호화하고, 인증용 테이블에는 행 수준 보안과 서버 역할별 접근 제한을 적용합니다. 문의 기록은 담당자가 보관 사유와 기간을 확인해 불필요해지면 지체 없이 삭제합니다. 법정 보존 대상은 다른 용도로 쓰지 않고 분리 보관합니다. 전자파일은 복구할 수 없도록 삭제하고 출력물이 있으면 파쇄합니다. 인증 기록과 외부 서비스의 로그는 제5~6항을 참조하세요.</p>
+<p><strong>외부 수령자의 보호조치.</strong> 당사의 이용자 데이터 공유 기준은 제3자가 이 방침과 적용되는 App Store 심사 지침에서 요구하는 수준과 동등하거나 그 이상의 보호를 제공하는 것입니다. <a href="https://supabase.com/legal/customer-resources/data-processing-addendum">Supabase 데이터 처리 계약 제5~6항</a>은 업무상 필요한 비밀유지 의무자에게만 접근을 허용합니다. Supabase는 <a href="https://supabase.com/legal/subprocessor-list/October-12-2026.pdf">호스팅 및 콘텐츠 전송을 맡는 Cloudflare</a> 등 승인된 재수탁자에게 해당 계약과 실질적으로 동등하거나 더 높은 보호 의무를 서면으로 부과하고 그 이행에 책임을 집니다.</p>
+<p><a href="https://workspace.google.com/terms/dpa_terms.html">Google Workspace 데이터 처리 계약 제7·11항</a>은 암호화, 비밀유지 및 위탁 업무에 필요한 범위로의 접근 제한을 규정합니다. Google은 재수탁자의 업무에 책임을 집니다. 스토어 운영사는 제8항의 자체 방침에 따라 계정·결제 정보도 독립적으로 처리합니다. Apple은 수탁자가 Apple의 지시와 개인정보처리방침을 따르도록 요구합니다. 수령자에 관한 문의나 동의에 근거한 처리의 동의 철회는 제11항의 연락처로 요청할 수 있습니다.</p>
+<p><strong>iOS.</strong> 설정 → 데이터 → 모든 데이터 지우기는 기기의 급여·근무·목표 등 앱 데이터베이스(SQLite)를 지웁니다. 설치 파일에 포함된 음성은 그대로 남으며 스토어 구독도 해지되지 않습니다. 앱을 삭제하면 앱의 로컬 파일이 삭제됩니다. 앱 정리하기를 사용하면 데이터가 남을 수 있습니다. 이전 시험판의 서버 기록과 백업은 별도의 보관 기준에 따릅니다.</p>
+<p><strong>이전 iOS 시험 버전.</strong> 서버를 사용한 시험판에서 앱 데이터베이스를 지워도 기기의 키 ID 파일(app-attest.json)은 남았습니다. 앱을 업데이트하거나 삭제해도 이미 생성된 서버의 키 기록과 접속 로그, 백업 사본은 지워지지 않습니다. 실행 가능한 시험판은 다시 서버에 접속할 수 있으며, 요청 서명 검증에 성공하면 해당 키의 마지막 사용 시각이 갱신됩니다. 보관과 삭제 기준은 제5·6항을 참조하세요.</p>
+<p><strong>Android.</strong> 설정 → 데이터 → 모든 데이터 삭제는 앱 데이터베이스의 급여·근무·목표 기록, 설정, 코드, 이용권 및 구독 상태를 지웁니다. 다운로드한 음성 파일, 음성팩 목록, vc18 내부 테스트의 광고 SDK 데이터와 스토어 구매 내역까지 지우는 기능은 아닙니다.</p>
+<p>당사는 기기에만 있는 데이터를 원격으로 복구하거나 지울 수 없습니다. iCloud·Google·기기 백업 사본은 따로 관리하세요(제3항). 앱을 삭제하면 해당 설치본의 새 요청은 중단됩니다. 서버의 보관 기준(제5·6항)은 그대로 적용되며 스토어 구독은 별도로 해지해야 합니다. 서버 기록 삭제 요청은 <a href="#ko-delete">제11항</a>을 참조하세요.</p>
+<h2 id="ko-transfers">8. 외부 서비스와 개인정보 국외 이전</h2>
+<p class="scope">A·B. iOS 정식판은 기기에서 구독 권한을 확인하고 스토어 업무는 Apple이 처리합니다. C. 웹 방문 시 호스팅 업체가 브라우저 요청을 받습니다. D. 이메일은 수신 시점부터 Google Workspace에서 처리합니다. E·F. 아래의 앱 콘텐츠 서버, 접속 로그와 앱 인증 기록은 Android와 이전 시험판에 한해 적용됩니다.</p>
+<p><strong>국내 이용자의 국외 이전.</strong> Android와 이전 iOS 시험 버전에서 요청한 콘텐츠를 전달하고 이용 권한을 확인하기 위해 Supabase와 그 전송 재수탁자에게 맡기는 국외 처리·보관에는 이용자와의 계약 이행에 필요한 범위에서 개인정보 보호법 제28조의8 제1항 제3호 가목을 적용합니다. Google Workspace에 맡기는 계약 관련 지원 메일 처리도 계약 체결·이행에 필요한 위탁·보관 범위에 한정해 같은 근거를 적용합니다. 제4항의 수집·이용 근거가 다른 목적의 국외 이전까지 허용하는 것은 아닙니다. 이전 거부 방법과 영향은 <a href="#ko-choices">제9항</a>을 참조하세요.</p>
+<p>해외 사업자가 이용자에게서 직접 수집하는 정보에는 해당 사업자의 수집 절차가 적용됩니다. 아래에서는 당사 서버가 해당 사업자에게 별도로 보내는 정보도 구분해 설명합니다. 앱의 온라인 콘텐츠 요청과 인증 요청에는 HTTPS를 사용합니다. 이메일은 초안을 여는 것만으로 발송되지 않습니다. iOS 정식판에서는 이전 시험판의 음성 전송·App Attest 등록·당사 서버 구매 검증에 따른 국외 이전이 새로 발생하지 않습니다. Apple 자체 결제, 외부 웹페이지 방문과 이메일 문의에는 각각 별도의 처리가 적용됩니다.</p>
+<p><strong>Supabase Pte. Ltd. · Android 및 이전 iOS 시험 버전의 음성 제공 및 인증 위탁</strong> · <a href="mailto:privacy@supabase.com">개인정보 문의</a></p>
+<p>Android와 이전 iOS 시험 버전에서 음성팩 목록 조회, 미리듣기·다운로드·인증, 집중 사운드, 공지·FAQ 요청 시 싱가포르에 소재한 Supabase Pte. Ltd.를 통해 HTTPS로 제5항의 기능별 정보와 제6항의 접속 정보가 처리됩니다. 제5항에 설명한 유료팩 목록 복구와 Android의 만료 임박 이용권 갱신 요청도 여기에 포함됩니다. 앱은 요청한 팩을 찾고 이용 권한을 확인하며 부정 사용을 막기 위해 이 서비스를 사용합니다. 이전 iOS 시험 버전의 App Attest 기록을 보관하는 기본 DB와 일일 DB 백업, 음성 원본 저장소는 미국 북버지니아(us-east-1)에 있습니다. 인증 기록의 보관·삭제 및 백업 기준은 제5·6항을 따릅니다. 음성 저장소의 파일은 당사가 올린 음원입니다. 요청에 급여·목표 정보를 담아 보내지 않습니다.</p>
+<p>Supabase 처리 계약 제6.1항에 따라 선택한 리전은 기본 DB와 그 백업에 적용됩니다. 시스템 로그·메타데이터·기술 지원 기록은 다른 지역에서 처리될 수 있습니다. 싱가포르는 계약 법인의 소재지이며 개별 요청의 처리 장소를 뜻하지 않습니다.</p>
+<p><strong>요청을 처리하는 위치.</strong> Edge Functions는 보통 이용자와 가까운 곳에서 실행됩니다. 한국에서 보낸 요청이 서울에서 실행된 사례가 있으며 실행 위치는 고정되지 않습니다. <a href="https://supabase.com/docs/guides/functions/regional-invocation">공식 실행 리전</a>이 있는 국가는 한국, 일본, 인도, 싱가포르, 호주, 캐나다, 미국, 독일, 스위스, 아일랜드, 영국, 프랑스, 브라질입니다. 이 목록은 함수가 실행될 수 있는 국가를 보여 줍니다. 개별 요청의 실행 위치나 해당 요청 로그의 저장 국가는 이 목록만으로 알 수 없습니다.</p>
+<p><strong>로그와 기술 지원.</strong> Supabase는 플랫폼 운영에 사용하는 로그를 유럽연합(EU) 내 데이터센터에서 수집·저장합니다. 이는 플랫폼 운영 로그의 처리 지역에 관한 안내입니다. 제6항의 개별 요청 기록 전체가 EU로 복제된다는 의미는 아닙니다. 필요한 경우 미국 Supabase, Inc.가 운영·기술 지원을 담당할 수 있습니다. <a href="https://supabase.com/legal/customer-resources/subprocessor-list">공식 재수탁자 목록</a>에는 호스팅 업체인 Amazon Web Services(AWS)와 Google도 포함되지만 개별 기록의 저장 업체를 지정하지는 않습니다. <a href="https://supabase.com/legal/privacy-resources/data-residency-and-transfers-faq">저장 위치와 접근 범위</a></p>
+<p><strong>Cloudflare, Inc. (미국) · Android 및 이전 iOS 시험 버전의 앱 통신</strong> · <a href="mailto:privacyquestions@cloudflare.com">개인정보 문의</a></p>
+<p>이전 iOS 시험 버전은 음성팩 목록(제5항의 자동 조회 포함), 공지·FAQ, 집중 사운드 목록을 조회하거나 당사 서버에 앱 인증·미리듣기·다운로드를 요청할 때 Supabase 프로젝트에 직접 연결합니다. 서버가 보내는 다운로드 링크도 같은 Supabase 호스트만 허용합니다. 이 요청은 paygoblin.app을 경유하지 않습니다. Cloudflare는 Supabase의 재수탁자로 호스팅과 콘텐츠 전송을 담당합니다. 목록·파일·인증 요청 시 전달과 보안을 위해 IP 주소, 요청 경로와 제6항의 연결·보안 정보를 처리할 수 있습니다. 음성 파일은 이용자와 가까운 곳에 임시 저장될 수 있습니다. 아래 Supabase 계약의 보호·삭제 기준은 Supabase의 위탁 범위에서 처리하는 개인정보와 승인된 재수탁자가 보유하는 해당 사본에 적용됩니다.</p>
+<p>제6.2항에 따라 Supabase는 승인된 재수탁자와 서면 계약으로 실질적으로 동등한 수준의 보호 의무를 정하고 그 이행에 책임을 집니다.</p>
+<p><strong>Supabase 보관 기준.</strong> Pro의 <a href="https://supabase.com/docs/guides/observability/logs">API·데이터베이스 로그</a> 기본 보관 기간은 7일입니다. <a href="https://supabase.com/docs/guides/platform/backups">일일 DB 백업</a>의 복구 범위는 별도로 최근 7일입니다. 함수·파일 전송·보안·운영 로그의 보관 일정은 다를 수 있습니다.</p>
+<p><a href="https://supabase.com/legal/dpa">Supabase 처리 계약 부속서 3</a>에 따르면 계약 적용 대상 개인정보의 기본 보유 기간은 계약 기간입니다. 서비스에서 제공하는 기능으로 그 전에 삭제를 요청할 수 있습니다. 더 짧은 기간을 적용하는 기록은 이 방침 제5·6항에서 설명합니다.</p>
+<p>처리 계약 제11.2항에 따라 당사가 프로젝트를 삭제하거나 당사 계정이 삭제·종료되면 백업과 승인된 재수탁자가 보유한 사본을 포함한 적용 대상 정보는 원칙적으로 30일 이내에 삭제됩니다. 시스템 로그에 포함된 대상 정보는 해당 사유 발생일부터 표준 일정에 따라 최대 365일간 남을 수 있습니다. 법령이 요구하면 더 오래 보관할 수 있습니다. 이용자가 앱을 지워도 이 기간이 시작되지는 않습니다.</p>
+<p>예외로 남겨 둔 정보에도 보호조치가 계속 적용됩니다. 법령상 필요한 경우 외에는 해당 정보를 복원하거나 다른 방식으로 적극 처리할 수 없으며, 보유 기간이 끝나면 삭제해야 합니다.</p>
+<p id="ko-web-processing"><strong>Cloudflare, Inc. · 웹사이트 접속.</strong> paygoblin.app이나 고객지원 페이지를 열면 Cloudflare Pages와 Pages Functions가 IP 주소와 요청 경로 등을 받아 페이지를 제공합니다. 브라우저에서 HTTPS로 요청을 보냅니다. 이 경로는 당사가 직접 이용하는 웹 호스팅으로, Supabase의 Cloudflare 재위탁과 별개입니다. 웹사이트 직접 계약에 <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">Cloudflare 표준 처리 계약</a>이 적용되는 경우, 적용 대상 정보는 계약 만료·종료 시점과 계약상 의무 이행에 더 이상 처리가 필요하지 않은 시점 중 먼저 도래하는 때까지 보유합니다.</p>
+<p>현재 공개된 앱 소개·고객지원 페이지 방문은 음성 체험 집계에 포함되지 않습니다. 해당 페이지를 방문해도 집계용 데이터베이스에는 브라우저 식별값·IP 주소·요청 경로를 쓰지 않습니다. Cloudflare의 웹 요청 처리는 별개입니다.</p>
+<p><strong>요청 경로와 로그.</strong> 요청은 통신 상황에 따라 <a href="https://www.cloudflare.com/network/">세계 각지의 네트워크 거점</a>으로 전달됩니다. Cloudflare의 <a href="https://www.cloudflare.com/trust-hub/south-korea-pipa/">한국 개인정보 보호법 안내</a>에 따르면 네트워크 메타데이터와 관련 로그는 미국과 유럽에서 처리됩니다. Cloudflare의 <a href="https://developers.cloudflare.com/data-localization/metadata-boundary/">고객 로그 문서</a>에 따르면 저장 지역을 제한하지 않은 경우에는 세계 각지의 핵심 데이터센터에 로그가 저장될 수 있습니다. 요청을 받는 거점과 로그 처리 위치는 서로 다를 수 있습니다. Cloudflare는 고객을 위해 처리하는 로그와 자체 네트워크 보안을 위해 처리하는 데이터를 구분합니다. <a href="https://www.cloudflare.com/privacypolicy/">개인정보처리방침</a>과 <a href="https://www.cloudflare.com/gdpr/subprocessors/">재수탁자 목록</a>을 참고하세요.</p>
+<p><strong>개인정보처리방침과 이용약관 열람.</strong> 두 문서는 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>에서 제공합니다. 문서를 열면 로그인하지 않아도 GitHub가 보안 목적으로 접속 IP 주소를 기록하고 저장합니다. 외부 브라우저에서 문서를 열 때 GitHub로 웹 요청이 전달됩니다. 방침과 약관 링크에는 급여·목표 금액이나 기기 식별값이 포함되지 않습니다. 이 방문 기록은 앱의 API·DB 로그와 별개입니다. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 개인정보처리방침</a>은 미국 등을 처리 지역으로 설명합니다. 개별 방문 기록의 저장 국가와 IP 보관 기간은 이 일반 안내에서 특정하지 않습니다.</p>
 
-<h2>1. 요약</h2>
-<div class="tbl"><table>
-  <tr><th>질문</th><th>답</th></tr>
-  <tr><td>계정이 필요한가요?</td><td>아니요. 회원가입·로그인이 없고, 이용자 ID를 만들지 않습니다.</td></tr>
-  <tr><td>앱이 급여·근무 일정·목표·금액을 저희 서버로 보내나요?</td><td>아니요. 이를 오드민트 스튜디오나 다른 서비스로 보내는 기능이 앱에 없습니다. 휴대폰 밖으로 나가는 경우는 이용자가 Android 백업을 쓸 때뿐입니다(3항).</td></tr>
-  <tr><td>카드 정보를 받나요?</td><td>아니요. 카드번호 등 결제수단 정보는 받지 않으며, 결제는 Google Play가 처리합니다. 앱은 구독 상품·상태와 확인에 필요한 구매 토큰을 처리합니다.</td></tr>
-  <tr><td>구매 토큰을 저희 서버로 보내나요?</td><td>예. 구독으로 유료 음성 팩을 내려받을 때만 보냅니다(5항).</td></tr>
-  <tr><td>서비스 제공업체가 기록을 남기나요?</td><td>예. 호스팅 업체 Supabase가 IP 주소를 포함할 수 있는 요청 기록을 남깁니다(6항).</td></tr>
-  <tr><td>보내 주신 메일을 보관하나요?</td><td>일반 문의는 처리 완료 후 1년 이내 삭제합니다. 법령상 보관해야 하는 기록은 그 기간 동안 보관합니다(11항).</td></tr>
-</table></div>
-
-<h2>2. 앱이 휴대폰에 저장하는 정보</h2>
-<ul>
-  <li>급여(금액·급여 방식·통화), 근무 일정, 달력 변경, 추가 수입 기록</li>
-  <li>목표 이름·금액, 내 돈 모으기 목표, 월별 결과</li>
-  <li>설정(언어, 배경 색, 음성 옵션·선택, 표시 옵션)</li>
-  <li>Google Play가 알려 준 구독 상태(상품, 유효 여부, 자동 갱신, 확인 시각). 구매 토큰은 저장하지 않습니다.</li>
-  <li>접근 코드를 입력한 경우: 입력한 코드, 저희 서버가 발급한 이용권, 이용권의 만료 시각. 앱은 저장된 코드로 이용권을 스스로 갱신합니다(5항).</li>
-  <li>내려받은 음성 파일과 음성 팩 목록</li>
-</ul>
-
-<h2>3. Android 백업</h2>
-<p>페이고블린은 Android의 기본 백업 설정을 사용합니다. 휴대폰의 Google 설정에서 백업이 켜져 있으면 Android가 앱 데이터를 <em>이용자 본인의</em> Google 계정 백업에 복사하고 새 휴대폰에 복원할 수 있습니다. 앱 데이터베이스(저장된 접근 코드·이용권을 포함한 2항의 항목 전부)와 내려받은 음성 파일이 포함되고, 임시(캐시) 파일은 제외됩니다. 이는 이용자의 설정에 따라 Android와 Google이 하는 일이며 오드민트 스튜디오로 전송되지 않습니다. 휴대폰의 백업 설정에서 끌 수 있습니다.</p>
-
-<h2>4. 데이터를 처리하는 서비스</h2>
-<div class="tbl"><table>
-  <tr><th>서비스(회사)</th><th>처리 항목</th><th>목적·시점</th></tr>
-  <tr><td>Google AdMob: 모바일 광고 SDK, 사용자 메시지 플랫폼(Google LLC)</td><td>광고 ID, IP 주소, 기기·앱 정보, 광고 상호작용, 진단 정보, 동의 선택</td><td>광고가 제거되지 않은 경우 배너 광고 1개 표시, 광고 측정·부정 방지, 필요한 지역에서 동의 요청. 광고가 제거된 동안에는 광고를 요청하지 않습니다. 급여·목표·금액은 광고 SDK에 넘기지 않습니다.</td></tr>
-  <tr><td>Google Play 결제(Google LLC)</td><td>이용자 Google Play 계정의 구매·구독 기록</td><td>구독 판매·관리, 스토어 무료 체험, 구매 복원</td></tr>
-  <tr><td>Google Play Integrity API(Google LLC)</td><td>Google 안내에 따르면: 요청 정보(저희 요청의 해시값 포함), 앱 정보(패키지명·버전·서명 인증서), Google Play 라이선스 상태, 기기 증명 정보. 저희 서버는 이용자 신원이 아니라 앱·기기에 대한 Google의 판정 결과를 받습니다.</td><td>유료 팩 미리듣기, 유료 팩 다운로드, 접근 코드 입력 때만. 앱이 Google Play에서 설치되었고 정상 기기에서 실행되는지 확인</td></tr>
-  <tr><td>Supabase(Supabase Pte. Ltd.)</td><td>요청 정보(6항), 앱이 서버 함수로 보내는 정보(5항)</td><td>음성 팩 목록·음성 파일 제공, 유료 음성 파일 접근을 확인하는 서버 함수 실행</td></tr>
-</table></div>
-<p>Google <a href="https://policies.google.com/privacy?hl=ko">개인정보처리방침</a>, <a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google 서비스를 사용하는 앱의 정보 사용</a> · Play Integrity <a href="https://developer.android.com/google/play/integrity/terms?hl=ko">데이터 보안</a> · Supabase <a href="https://supabase.com/privacy">Privacy Policy</a></p>
-
-<h2>5. 음성 팩과 접근 코드: 서버 함수로 보내는 정보</h2>
-<div class="tbl"><table>
-  <tr><th>언제</th><th>서버 함수로 보내는 것</th><th>보내지 않는 것</th></tr>
-  <tr><td>유료 팩 미리듣기</td><td>팩 이름, 음성 언어, 버전, Play Integrity 토큰</td><td>구매 토큰, 이용권, 급여·목표 관련 정보</td></tr>
-  <tr><td>구독으로 유료 팩 다운로드</td><td>위와 같음 + 구독의 구매 토큰</td><td>결제 정보, 급여·목표</td></tr>
-  <tr><td>이용권으로 유료 팩 다운로드</td><td>위와 같음 + 이용권</td><td>구매 토큰, 결제 정보, 급여·목표</td></tr>
-  <tr><td>접근 코드 입력</td><td>코드, Play Integrity 토큰</td><td>그 밖의 정보</td></tr>
-</table></div>
-<p>요청별 확인 절차:</p>
-<ul>
-  <li><strong>유료 미리듣기·다운로드·접근 코드 교환 요청:</strong> 이 요청마다 서버가 Google에 Play Integrity 토큰 해독을 요청하고, 그 토큰이 바로 이 요청을 위해 10분 이내에, Google Play에서 설치한 페이고블린이, 정상 기기에서 만든 것인지 확인합니다.</li>
-  <li><strong>구독으로 다운로드:</strong> 서버가 Google Play에 그 구매 토큰이 지금 유효한 기본·후원 구독(스토어 무료 체험 포함)인지 확인한 뒤에만 10분 동안 쓸 수 있는 다운로드 주소를 돌려줍니다.</li>
-  <li><strong>이용권으로 다운로드:</strong> 위의 Play Integrity 확인은 그대로 실행됩니다. 이용권으로 다운로드할 때는 Google Play 구독 조회를 생략하고, 서버가 이용권의 서명·만료·코드 유효성을 확인한 뒤에만 같은 10분짜리 주소를 돌려줍니다.</li>
-  <li><strong>접근 코드</strong>는 오드민트 스튜디오가 발급합니다(예: Google Play 심사자용). 서버에는 저희가 발급한 코드의 SHA-256 해시만 서버 설정값으로 있고, 이용자가 입력한 코드는 이와 비교만 하며 저장하지 않습니다. 일치하면 7일 동안 유효한 서명된 이용권을 돌려줍니다. 이용권은 Google Play 구독이 아닙니다.</li>
-  <li>서버 함수에는 데이터베이스가 없고 위 값들을 저장하지 않습니다. 함수 자체의 기록(log)에는 거절된 이유(예: "구독이 유효하지 않음")만 남고 토큰·코드·이용권은 남지 않습니다.</li>
-  <li>무료 기본(고블린) 음성은 앱에 들어 있어 따로 요청하지 않습니다.</li>
-</ul>
-
-<h2>6. Supabase가 남기는 기록</h2>
-<p>현재 플랜(무료)에 대한 Supabase 문서 기준:</p>
-<ul>
-  <li><strong>음성 팩 목록·음성 파일 요청:</strong> 시각, 요청 주소, IP 주소, 기기의 사용자 에이전트, IP로 추정한 대략적 위치(국가·지역·도시 등)가 기록될 수 있습니다.</li>
-  <li><strong>서버 함수 호출:</strong> 시각, 요청 방식·경로, 응답 상태, 처리 시간, 사용자 에이전트를 포함한 일부 헤더가 기록됩니다. 요청·응답 본문(따라서 토큰·코드·이용권)은 기록되지 않습니다.</li>
-  <li><strong>저희가 기록을 조회할 수 있는 기간:</strong> 무료 플랜에서 API·데이터베이스 기록은 1일 동안 조회할 수 있습니다. 함수·스토리지 기록의 조회 기간은 Supabase가 밝히지 않습니다.</li>
-  <li><strong>Supabase가 모든 사본을 삭제하는 시점:</strong> 프로젝트를 운영하는 동안 이 요청 기록의 삭제 시점을 Supabase가 정해 공개하지 않습니다. Supabase의 데이터 처리 부속서(DPA)는 저희 프로젝트가 삭제되거나 저희 Supabase 계정이 삭제·종료된 때부터 시스템 기록 속 데이터를 Supabase의 보관 일정에 따라 최대 365일까지 보관할 수 있다고 정하고 있습니다.</li>
-</ul>
-
-<h2>7. 삭제</h2>
-<ul>
-  <li><strong>설정 → 데이터 → 모든 데이터 지우기</strong>는 앱 데이터베이스의 모든 항목을 지웁니다: 급여, 근무 일정, 달력 변경, 목표, 월별 결과, 추가 수입, 설정(접근 코드·이용권 포함), 저장된 구독 상태. 내려받은 음성 파일, 저장된 음성 팩 목록, 광고 SDK가 보관하는 정보, Google Play의 구매 기록은 <em>지우지 않습니다</em>.</li>
-  <li><strong>앱 삭제</strong>는 음성 파일을 포함해 휴대폰의 앱 데이터를 모두 지웁니다. 이용자 본인의 Android 백업(3항)에 있는 사본은 Google 설정을 따릅니다.</li>
-  <li>구독은 Google Play에서 관리·해지합니다. 앱을 삭제하거나 데이터를 지워도 구독은 해지되지 않습니다.</li>
-  <li>급여·근무 일정·목표는 저희 서버에 저장하지 않으며 앱에서 직접 지울 수 있습니다. Supabase의 기록은 6항에 적은 대로 보관·삭제되며, Google이 보관하는 정보는 Google 정책을 따릅니다.</li>
-</ul>
-<h3 id="ko-delete">삭제 요청</h3>
-<ul>
-  <li><strong>방법:</strong> <a href="mailto:damos086@gmail.com">damos086@gmail.com</a>으로 제목을 "PayGoblin 데이터 삭제 요청"으로 하여 지우기를 원하는 내용을 보내 주세요. 계정이 없으므로, 메일에 관한 요청이면 저희에게 메일을 보냈던 주소를 알려 주세요.</li>
-  <li><strong>처리할 수 있는 데이터:</strong> 이용자가 보낸 메일과 문의 기록. Supabase의 요청 기록에서는 이용자를 식별할 수 없으며(6항의 기간에 따라 만료), Google이 보관하는 정보(광고, Google Play 구매)는 Google의 도구와 정책에 따릅니다. 휴대폰의 데이터는 앱에서 지우거나 앱을 삭제하면 지워집니다.</li>
-  <li><strong>법정 보관 예외:</strong> 법령상 보관해야 하는 기록(예: 대한민국 이용자의 소비자 불만·분쟁처리 기록, 11항)은 그 기간 동안 보관한 뒤 삭제합니다.</li>
-</ul>
-
-<h2>8. 처리 장소</h2>
-<ul>
-  <li><strong>Google</strong>(Google LLC, 미국)은 4항의 데이터를 미국과 그 밖의 국가에 있는 자체 인프라에서 처리합니다.</li>
-  <li><strong>Supabase</strong>(네 가지로 구분):
-    <ul>
-      <li><strong>음성 파일 원본:</strong> 미국(<span class="nw">AWS us-east-1</span>, 버지니아 북부)에 저장됩니다.</li>
-      <li><strong>서버 함수:</strong> 이용자와 가장 가까운 Supabase 리전에서 실행되므로 이용자 위치에 따라 달라집니다. 한국에서 시험했을 때는 서울(<span class="nw">ap-northeast-2</span>)에서 실행되었습니다.</li>
-      <li><strong>콘텐츠 전송 네트워크(CDN):</strong> 파일은 CDN(Supabase 하위 처리자 목록에 CDN 제공자로 Cloudflare가 있음)을 통해 전달되며, 전 세계 여러 곳에 임시 사본이 저장됩니다.</li>
-      <li><strong>플랫폼 운영 기록:</strong> Supabase에 따르면 플랫폼 운영과 보안에 사용하는 로그는 유럽연합(EU) 내 데이터센터에서 수집·저장됩니다.</li>
-    </ul>
-  </li>
-  <li>이 모든 전송은 암호화된 연결(HTTPS/TLS)로 이루어집니다.</li>
-</ul>
-
-<h2>9. 이용자의 선택</h2>
-<ul>
-  <li><strong>광고:</strong> 휴대폰 설정에서 광고 ID를 재설정하거나 삭제할 수 있고, 설정 → 광고 및 구독에서 광고 개인정보 선택을 바꿀 수 있으며(지역에 따라 표시), 구독하면 광고 요청 자체가 없어집니다.</li>
-  <li><strong>음성 기능:</strong> 유료 미리듣기·다운로드·접근 코드는 이용자가 선택할 때만 사용됩니다. 앱은 인터넷에 연결된 상태로 시작할 때 음성 팩 목록을 확인하며, 오프라인으로 쓰면 이 요청이 없고 급여 계산과 앱에 들어 있는 고블린 음성은 그대로 쓸 수 있습니다.</li>
-</ul>
-
+<p><strong>Apple App Store · iOS 직접 결제</strong> · <a href="https://www.apple.com/legal/privacy/contact/">Apple 개인정보 문의</a></p>
+<p>한국 App Store 서비스의 담당 법인은 <a href="https://www.apple.com/legal/privacy/kr/affiliated-company/">Apple Services Pte. Ltd.(싱가포르)</a>이며 이용 지역에 따라 달라집니다. Apple은 구매·갱신·복원 과정에서 계정과 결제 정보를 직접 처리합니다. Apple은 <a href="https://www.apple.com/kr/legal/privacy/kr/">자체 방침</a>에 따라 일반적으로 미국에 개인정보를 저장합니다. <a href="https://www.apple.com/legal/privacy/data/en/app-store/">구매·다운로드 기록</a>은 지역별 재무 보고 법령에 따라 대부분의 고객에 대해 최소 10년간 보관합니다. 이는 Apple 자체 기록에 관한 안내이며 이전 iOS 시험 버전의 인증 키나 API 요청에 일괄 적용되는 기간이 아닙니다. 구매하지 않아도 기본 기능은 이용할 수 있습니다.</p>
+<p><strong>이전 iOS 시험 버전 전용 · Apple App Store Server API 구독 확인</strong> · <a href="https://www.apple.com/legal/privacy/contact/">Apple 문의</a></p>
+<p><strong>이전 iOS 시험판의 복원과 다운로드.</strong> 구매 복원 시 앱은 StoreKit을 통해 Apple에서 현재 이용 권한을 확인합니다. 구매 복원이나 미리듣기만으로는 서명된 거래 정보(JWS)를 당사 서버로 보내지 않습니다. 이전 iOS 시험 버전에서 구독으로 음성팩 전체를 내려받을 때 앱이 JWS를 HTTPS로 당사 서버에 보냅니다. 당사 서버는 JWS를 Apple에 다시 보내지 않고 서명과 앱·상품의 일치 여부를 직접 검증합니다.</p>
+<p><strong>이전 시험 버전의 서버 간 요청.</strong> 이때 당사 서버가 Apple에 보내는 이용자 관련 정보는 거래 ID뿐입니다. Apple의 <a href="https://developer.apple.com/documentation/appstoreserverapi/get-all-subscription-statuses">구독 상태 확인 API</a>를 호출하는 HTTPS 요청 경로에 거래 ID를 포함합니다. 이 요청에서 Apple에 보이는 출발지 IP는 Supabase 서버의 IP입니다. 당사는 이용자 IP나 App Attest 키 ID를 Apple로 전달하지 않습니다. 당사 서버는 응답을 메모리에서 검증한 후 폐기합니다. 같은 요청에서 앱 인증 정보와 거래 정보를 함께 처리하지만 둘을 연결한 기록을 남기지 않습니다. 거래 ID와 JWS는 당사 DB나 서버 함수 자체 로그에 기록하지 않습니다. 이 설명은 당사 기록에 관한 것으로, 인프라 제공업체가 외부 요청을 어떻게 기록하는지까지 나타내지는 않습니다. 앞서 설명한 Apple의 구매 기록 보관 기간만으로 Apple이 API 요청 정보를 얼마나 보관하는지는 알 수 없습니다. 로그 기록 범위는 제6항에 나와 있습니다. 권한을 확인하지 못하면 전체 음성팩의 다운로드 링크를 발급할 수 없습니다.</p>
+<p><strong>이전 iOS 시험 버전 전용 · Apple App Attest 인증</strong> · <a href="https://www.apple.com/legal/privacy/contact/">Apple 문의</a></p>
+<p>앱 인증 키를 등록할 때 기기는 부정 요청 방지를 위해 Apple에 <a href="https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity">앱 무결성 증명</a>을 요청합니다. Apple이 발급하는 증명에는 하드웨어 식별자가 들어 있지 않습니다. 당사 서버는 최초 증명 결과를 검증하고 제5항의 키 기록을 보관합니다. 같은 키를 사용하는 이후 요청은 등록된 공개키와 저장된 서명 카운터를 이용해 당사 서버 안에서 검증합니다. 요청마다 Apple에 증명을 새로 발급받지 않습니다. 위의 구독 상태 확인은 별도 절차입니다. 당사가 보관하는 키 기록, 삭제 및 백업은 제5~6항을 따릅니다. Apple의 자체 처리에는 Apple 방침이 적용됩니다. 인증이 제한되면 보호된 온라인 요청이 거절될 수 있습니다.</p>
+<p><strong>Google Play Billing · Android 직접 결제</strong> · <a href="https://support.google.com/policies/contact/general_privacy_form">Google 개인정보 문의</a></p>
+<p>Google Play가 구매·갱신·복원 시 계정과 결제수단을 직접 처리합니다. 아래 Google 서비스의 자체 기록에는 <a href="https://policies.google.com/privacy?hl=ko">Google 개인정보처리방침</a>과 <a href="https://policies.google.com/technologies/retention?hl=ko">보관 기준</a>이 적용됩니다. Google은 여러 국가에서 처리하며 목적, 계정 설정 및 법적 의무에 따라 보관 기간을 정합니다. 구매 없이 기본 기능을 사용할 수 있습니다.</p>
+<p><strong>결제 라이브러리의 진단 정보.</strong> Google Play Billing Library는 자체 진단 정보를 Google에 직접 전송할 수 있습니다. Google은 이 정보를 자체 방침에 따라 처리합니다. 이 통신은 당사 서버의 구독 검증과 별개입니다.</p>
+<p><strong>페이고블린이 받는 정보.</strong> 앱은 Google Play에서 구독 정보를 받아 제2항의 구독 상태 관련 정보를 기기에 저장합니다. 구독으로 유료팩을 내려받을 때 당사 서버는 앱에서 구매 토큰을, Google에서 검증 결과를 받습니다. 해당 검증에만 사용하고 별도로 저장하지 않습니다. Play Integrity 인증은 아래에서 따로 설명합니다.</p>
+<p><strong>Google Play Developer API · Android · Google LLC</strong> · <a href="https://support.google.com/policies/contact/general_privacy_form">문의</a></p>
+<p>구독으로 유료팩을 내려받을 때 당사 서버 함수가 구매 토큰과 앱 패키지명을 Google에 보내 권한을 확인합니다. 당사는 검증 후 구매 토큰을 별도 저장하지 않습니다. 확인하지 못하면 구독 다운로드가 제한됩니다.</p>
+<p><strong>Google Play Integrity · Android · Google LLC</strong> · <a href="https://support.google.com/policies/contact/general_privacy_form">문의</a></p>
+<p>유료팩 미리듣기·다운로드·접근 코드 교환 시 당사 서버는 무결성 토큰과 패키지명을 Google에 보내 제5항의 검사를 수행합니다. 검사가 제한되면 해당 기능을 사용할 수 없습니다.</p>
+<p><strong>Google AdMob · Google LLC · Android vc18 내부 테스트 전용</strong> · <a href="https://support.google.com/policies/contact/general_privacy_form">문의</a></p>
+<p>광고를 요청하거나 표시할 때 광고 SDK가 기기에서 제4항의 광고·기기 정보 등을 Google로 전송할 수 있습니다. Google은 광고 제공·측정·보안 등 자체 목적에 따라 정보를 처리할 수 있습니다. 광고 선택과 전송 제한은 제9항을 참조하세요.</p>
+<p><strong>Google UMP · Google LLC · Android vc18 내부 테스트 전용</strong> · <a href="https://support.google.com/policies/contact/general_privacy_form">문의</a></p>
+<p>배너를 준비할 때 UMP가 적용할 안내와 동의 상태를 확인하며 요청 정보와 동의 선택을 처리할 수 있습니다. 표시되는 선택지는 지역과 설정에 따라 다릅니다. iOS 1.0에는 두 광고 SDK 모두 포함되지 않습니다.</p>
+<p id="ko-email-transfer"><strong>Google Workspace · 문의 메일 위탁</strong> · <a href="https://support.google.com/policies/contact/general_privacy_form">Google 문의</a></p>
+<p><strong>문의 메일의 국외 처리.</strong> 앱 로그인에 Google Workspace를 사용하지 않습니다. 메일을 보내면 Gmail을 통한 수신·보관·답변을 위해 발신 주소·표시 이름·제목·본문·첨부파일이 한국 밖에서 처리될 수 있습니다. 메일 본문이나 첨부파일에 급여·비밀번호·결제정보·주민등록번호·개인신용정보를 넣지 마세요. 앱·구매 지원 및 개인정보 권리 요청은 <a href="mailto:hello@paygoblin.app" dir="ltr">hello@paygoblin.app</a>, 일반 문의·제휴 제안은 <a href="mailto:contact@paygoblin.app" dir="ltr">contact@paygoblin.app</a>으로 보내 주세요. 두 주소 중 하나는 다른 주소의 별칭으로 같은 사서함에 수신되며 외부 사서함으로 자동 전달하지 않습니다.</p>
+<p><strong>의견 보내기와 듣고 싶은 말 제안.</strong> iOS에서 ‘의견 보내기’를 선택하면 외부 메일 앱에서 수신 주소와 일반 문의 제목이 입력된 초안이 열립니다. 문의 내용은 직접 작성합니다. 페이고블린은 앱 버전, iOS 버전, 언어 등 기기 정보를 자동으로 입력하지 않습니다. 듣고 싶은 말을 제안하면 직접 작성한 문장과 선택한 상황이 초안에 포함될 수 있습니다. Android나 이전 시험 버전에서는 앱 버전, 운영체제 버전과 언어가 포함될 수 있습니다. 급여·근무 일정·목표 정보나 고유 기기 식별값은 자동으로 넣지 않습니다. 내용을 수정하거나 초안을 폐기할 수 있습니다. 앱이 초안을 당사 서버로 보내지 않으며, 직접 발송한 메일만 당사가 수신합니다. 메일 서비스가 이용자 설정에 따라 초안을 동기화할 수 있습니다.</p>
+<p>한국 청구지로 Google과 직접 계약한 Business Starter를 사용합니다. <a href="https://cloud.google.com/terms/google-entity">Google Workspace 표준 계약 상대방</a>은 Google Asia Pacific Pte. Ltd.입니다. 이 요금제는 데이터 리전 지정을 지원하지 않습니다. 이 항의 계약 관련 이전 근거는 이용자와의 계약 체결·이행에 필요한 메일 처리에 한해 적용합니다.</p>
+<p>이메일 발송 자체를 국외 이전에 대한 별도 동의로 간주하지 않습니다. 앱 고객지원은 전화 <a href="tel:+821040750759">010-4075-0759</a>로도 문의할 수 있습니다. 국외 이전을 거부하거나 개인정보 관련 권리를 행사하기 위해 보내는 메일도 Google이 해외에서 처리할 수 있습니다. 메일을 보내지 않으면 이 메일 처리는 발생하지 않으며 이메일로 답변을 받을 수 없습니다.</p>
+<p><a href="https://workspace.google.com/terms/dpa_terms.html">처리 계약 제10.1항</a>에 따라 Google과 재수탁자가 시설을 운영하는 국가에서 처리될 수 있습니다. <a href="https://workspace.google.com/terms/subprocessors/">Workspace 핵심 서비스 재수탁자 목록</a>에는 벨기에·캐나다·칠레·덴마크·핀란드·아일랜드·일본·멕시코·네덜란드·싱가포르·대만·미국의 데이터센터 운영이 명시돼 있습니다. 시설 운영과 기술 지원 접근은 구별되며, 이 목록이 개별 메일의 저장 장소를 뜻하지는 않습니다. <a href="https://datacenters.google/locations/">Google 시설 위치</a>를 참고하세요. 주소가 없으면 이메일 회신은 어렵습니다.</p>
+<p>당사의 보관 기준은 제11항을 따릅니다. 계약 중 당사가 복구할 수 없도록 삭제한 고객 데이터에 대해 <a href="https://workspace.google.com/terms/dpa_terms.html">Google 처리 계약 제6.1항</a>은 법정 보관 예외를 제외하고 삭제 지시 후 가능한 한 빨리, 최대 180일 이내에 이행하도록 규정합니다. 이는 Google의 삭제 처리 기한입니다. 당사의 문의 보관 기간과 App Attest 기록의 미사용 기간은 별도로 계산합니다.</p>
+<h2 id="ko-choices">9. 국외 이전 거부와 처리정지</h2>
+<p><strong>국외 이전 거부.</strong> <a href="#ko-email-transfer">문의 메일의 국외 처리 안내</a>를 확인한 뒤 <a href="mailto:hello@paygoblin.app" dir="ltr">hello@paygoblin.app</a>으로 거부하려는 기능이나 이전 항목을 알려 주세요. 요청만으로 기기 통신이 즉시 차단되지는 않습니다. 해당 기능을 이용하지 않으면 그 조작에 따른 요청을 피할 수 있습니다. 스토어의 자동 확인은 별도로 이루어질 수 있습니다. Android와 이전 iOS 시험 버전에서는 기존 유료팩의 누락된 목록을 자동 복구할 수 있습니다. Android에서는 만료가 가까운 접근 코드 이용권의 자동 갱신 요청도 발생할 수 있습니다(제5항).</p>
+<p><strong>이용자의 선택.</strong> iOS에서는 내장 음성 이용을 위해 당사 콘텐츠 서버로 정보를 전송할 필요가 없습니다. Apple을 통한 구매·복원·최신 권한 확인에는 연결이 필요할 수 있습니다. Android와 이전 iOS 시험 버전의 목록 갱신·미리듣기·보호된 파일 다운로드에는 인터넷 연결이 필요합니다. 외부 페이지를 열지 않으면 해당 웹 요청은 발생하지 않으며 그 페이지는 열람할 수 없습니다. 연결을 끊어도 기존 기록은 삭제되지 않습니다. 처리정지와 삭제 요청은 <a href="#ko-delete">제11항</a>을 참조하세요. 구독 해지는 스토어에서 별도로 진행하세요.</p>
+<p><strong>Android vc18 내부 테스트 광고 선택.</strong> 지원 지역에서는 앱 설정의 광고 및 구독에서 개인정보 선택을 변경할 수 있습니다. Android 설정에서 광고 ID를 재설정하면 새 ID가 발급되고 삭제하면 기존 ID 사용이 제한됩니다. 맞춤 광고를 거부해도 광고 요청이나 IP 주소 전송이 계속될 수 있습니다.</p>
 <h2>10. 아동</h2>
-<p>페이고블린은 만 18세 이상 성인 직장인을 대상으로 하며, 아동을 대상으로 하지 않습니다.</p>
-
-<h2>11. 대한민국 이용자 안내</h2>
-<p class="scope">이 항은 「개인정보 보호법」 등 대한민국 법령에 따라 대한민국 이용자에게 적용됩니다.</p>
-<h3>개인정보의 국외 이전</h3>
-<div class="card"><h4>Google LLC</h4><dl><dt>이전받는 자(연락처)</dt><dd>Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA(<a href="https://support.google.com/policies/contact/general_privacy_form">개인정보 문의 양식</a>)</dd><dt>국가</dt><dd>미국 및 Google의 기타 소재지</dd><dt>항목</dt><dd>4항의 AdMob·Play 결제·Play Integrity 항목</dd><dt>시기·방법</dt><dd>광고 표시, 구매, 유료 음성 기능 사용 시 네트워크(HTTPS)로 전송</dd><dt>목적</dt><dd>광고, 결제, 앱·기기 무결성 확인</dd><dt>보유 기간</dt><dd>Google 정책에 따름</dd></dl></div>
-<div class="card"><h4>Supabase Pte. Ltd.</h4><dl><dt>이전받는 자(연락처)</dt><dd>Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapore 049513(privacy@supabase.com)</dd><dt>국가</dt><dd>음성 파일: 미국(<span class="nw">AWS us-east-1</span>). 서버 함수: 이용자와 가장 가까운 리전(한국 안 또는 밖). CDN: 전 세계 거점. 플랫폼 운영 기록: Supabase에 따르면 플랫폼 운영과 보안에 사용하는 로그는 유럽연합(EU) 내 데이터센터에서 수집·저장됩니다</dd><dt>항목</dt><dd>5항의 항목, 6항의 요청 정보</dd><dt>시기·방법</dt><dd>인터넷에 연결된 상태로 앱을 시작할 때와 유료 음성 기능 사용 시 네트워크(HTTPS)로 전송</dd><dt>목적</dt><dd>음성 파일 제공, 접근 확인</dd><dt>보유 기간</dt><dd>서버 함수는 저장하지 않음. 기록은 6항</dd></dl></div>
-<h3>기능별로 선택할 수 있는 방법과 그 효과</h3>
-<ul>
-  <li><strong>광고(Google AdMob):</strong> 무료 버전에서 광고가 표시되는 동안에는 광고 요청 과정에서 IP 주소 등이 Google로 전송됩니다. 광고 ID를 재설정·삭제하거나 광고 개인정보 선택을 바꾸면(표시되는 지역) 광고 개인화 방식이 바뀔 뿐 이 전송은 멈추지 않습니다. 구독하면 광고 요청이 없어져 이 전송도 멈추지만, 이는 유료 선택이며 국외 이전 전체를 거부하는 방법이 아닙니다.</li>
-  <li><strong>결제(Google Play 결제):</strong> 구독하지 않으면 구매가 일어나지 않고 구매 토큰도 저희 서버로 보내지 않습니다. 유료 음성 팩과 광고 제거 외의 기능은 그대로 쓸 수 있습니다.</li>
-  <li><strong>유료 음성 기능(Play Integrity·Supabase):</strong> 유료 음성 미리듣기·다운로드·접근 코드를 쓰지 않으면 무결성 토큰·구매 토큰·코드가 전송되지 않습니다. 급여 계산·목표·앱에 들어 있는 고블린 음성은 그대로 쓸 수 있고, 유료 음성 팩은 쓸 수 없습니다.</li>
-  <li><strong>음성 팩 목록(Supabase):</strong> 앱이 인터넷에 연결된 상태로 시작하면 목록을 확인하며 이때 IP 주소 등 요청 정보가 전송됩니다. 앱을 오프라인으로 쓰면 이 전송이 없고, 목록이 갱신되지 않으며, 오프라인에서 되는 다른 기능은 그대로 쓸 수 있습니다.</li>
-</ul>
-<h3>법령에 따른 보관</h3>
-<p>소비자 불만 또는 분쟁처리에 관한 기록은 「전자상거래 등에서의 소비자보호에 관한 법률」에 따라 3년간 보관한 뒤 삭제합니다. 일반 문의 메일은 처리 완료 후 1년 이내 삭제합니다.</p>
-<h3>이용자의 권리와 개인정보 보호책임자</h3>
-<p>개인정보 열람·정정·삭제·처리정지를 개인정보 보호책임자에게 메일로 요청할 수 있습니다(<a href="#ko-delete">삭제 요청</a> 참고). 휴대폰에만 있는 데이터는 앱에서 직접 지울 수 있습니다(7항).</p>
-<p>개인정보 보호책임자: 이승화 · <a href="mailto:damos086@gmail.com">damos086@gmail.com</a></p>
-
-<h2>12. 변경</h2>
-<p>앱의 데이터 처리 방식이 바뀌면 이 페이지와 위의 시행일을 고칩니다.</p>
-
+<p>PayGoblin은 주로 만 18세 이상 이용자를 위해 설계된 앱으로 아동을 대상으로 하지 않습니다.</p>
+<h2>11. 이용자 권리 및 국내 이용자 안내</h2>
+<h3 id="ko-delete">권리 행사와 삭제 요청</h3>
+<p>본인, 법정대리인 또는 위임받은 대리인은 <a href="#ko-email-transfer">문의 메일의 국외 처리 안내</a>를 확인한 뒤 <a href="mailto:hello@paygoblin.app" dir="ltr">hello@paygoblin.app</a>으로 개인정보 열람·정정·삭제·처리정지를 요청할 수 있습니다. iOS에서는 설정 → 구독 하단과 구독·후원 화면 하단에서 방침을 볼 수 있습니다. 의견 보내기는 메일 초안을 열며 직접 발송해야 접수됩니다. 서버 기록 삭제를 요청할 때에는 관련 서비스나 기능을 알려 주세요.</p>
+<p><strong>동의 철회·이의 제기·처리정지.</strong> 동의를 근거로 처리하는 경우 해당 항목을 알려 동의를 철회할 수 있습니다. 그 동의에 따른 처리는 지체 없이 중단합니다. 정당한 이익에 따른 처리에는 해당 처리와 본인의 사정을 알려 이의를 제기할 수 있으며 당사는 이를 검토합니다. 동의 여부와 관계없이 처리의 전부 또는 일부에 대해 별도로 처리정지를 요청할 수 있습니다.</p>
+<p><strong>기록 확인.</strong> 원하는 조치를 알려 주세요. 가능하면 운영체제, 이용 기능, 대략적인 이용 시각과 시간대를 함께 알려 주시면 도움이 됩니다. 문의 메일은 처음 사용한 주소로 요청하면 찾기 쉽습니다. 회원 계정이 없어 이메일만으로 접속 기록이나 App Attest 키를 특정하기 어려울 수 있습니다. 안전하게 찾을 수 있는 기록부터 확인하고, 대상 기록을 찾거나 본인·대리 권한을 확인하는 데 필요한 최소한의 추가 정보만 요청합니다. 비밀번호·키 파일·구매 토큰·카드 번호는 보내지 마세요.</p>
+<p>확인할 수 있는 기록은 법령에 따라 처리합니다. 기록을 안전하게 특정하기 어렵거나 법정 보존 의무 등으로 요청을 제한하는 경우 사유와 가능한 다음 절차를 안내합니다. 같은 주소로 재검토를 요청할 수 있습니다. 요청자와 연결할 수 없는 기록에도 제5·6항의 삭제·보관 기준이 적용됩니다. 개인정보 삭제 요청만으로 구독이 해지되지는 않습니다. 구독은 이용한 스토어에서 별도로 해지하세요.</p>
+<p>일반 문의의 이메일 주소·내용·첨부파일은 답변과 후속 처리에 필요한 동안만 보관하고 필요가 끝나면 지체 없이, 늦어도 처리 완료 후 1년 이내에 삭제합니다. 이는 자체 운영 상한입니다.</p>
+<p>국내 전자상거래법 제6조 및 같은 법 시행령 제6조에 따라 당사가 보존할 의무가 있는 범위에서 표시·광고 기록은 6개월, 계약·청약철회 및 대금결제·재화 등의 공급 기록은 각 5년, 소비자 불만·분쟁처리 기록은 3년 보관합니다. 해당 기록에 포함되는 거래 식별정보, 상품·거래일·금액·공급 또는 철회 내역, 문의자 연락처와 불만·처리 내역 중 필요한 항목만 보존합니다. 거래기록 열람·복사는 제13항으로 요청할 수 있습니다.</p>
+<h2>12. 변경 안내</h2>
+<p>처리 방식이 바뀌면 이 페이지에 변경 사항과 시행일을 안내합니다.</p>
+<p>이전 방침은 제13항의 이메일로 요청할 수 있습니다.</p>
 <h2>13. 문의</h2>
-<p>오드민트 스튜디오 · <a href="mailto:damos086@gmail.com">damos086@gmail.com</a></p>
+<p>오드민트 스튜디오 · 개인정보 보호책임자 이승화 · <a href="#ko-email-transfer">문의 메일 국외 처리 안내</a> · <a href="mailto:hello@paygoblin.app" dir="ltr">hello@paygoblin.app</a></p>
 </section>
 </main>
 </body>
