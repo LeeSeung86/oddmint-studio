@@ -1,28 +1,355 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Oddmint Studio</title>
-<meta name="description" content="오드민트 스튜디오 공식 홈페이지">
-<link rel="canonical" href="https://leeseung86.github.io/oddmint-studio/">
-<link rel="stylesheet" href="./assets/css/style.css">
-<style>main{max-width:1012px;margin:32px auto;padding:0 16px;overflow-wrap:anywhere;line-height:1.5;font-family:system-ui,sans-serif}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oddmint Studio · PayGoblin 페이고블린</title>
+  <meta name="description" content="오늘도 정말 고생했어요. 실시간 급여 계산과 따뜻한 음성 응원을 담은 페이고블린을 만나보세요. PayGoblin by Oddmint Studio is available on Google Play.">
+  <link rel="canonical" href="https://leeseung86.github.io/oddmint-studio/">
+
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fcfbf6;
+      --ink: #20332c;
+      --green: #116449;
+      --line: #d5dfd7;
+      --soft: #e7f3e9;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #12201c;
+        --ink: #edf5ef;
+        --green: #93e4bf;
+        --line: #344e44;
+        --soft: #1d382e;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: auto;
+      width: min(90%, 840px);
+      background: var(--bg);
+      color: var(--ink);
+      font: 1rem/1.75 system-ui, "Apple SD Gothic Neo",
+        "Malgun Gothic", sans-serif;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    header, section, footer {
+      padding: 2rem 0;
+    }
+
+    section, footer {
+      border-top: 1px solid var(--line);
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 1rem;
+      line-height: 1.35;
+      letter-spacing: -.03em;
+    }
+
+    h1, h3 {
+      font-size: 1.25rem;
+    }
+
+    h1::before {
+      content: "";
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      margin-right: .5em;
+      background: var(--green);
+      border-radius: 70% 15%;
+      vertical-align: -.1em;
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      color: var(--green);
+    }
+
+    p {
+      margin: .55rem 0;
+    }
+
+    .quote {
+      font-size: clamp(1.4rem, 7vw, 2.75rem);
+      text-wrap: balance;
+    }
+
+    .columns {
+      display: grid;
+      gap: 1.8rem;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .columns > * {
+      min-width: 0;
+    }
+
+    ul {
+      padding-left: 1.3rem;
+      margin: 0;
+    }
+
+    li {
+      padding: .2rem 0;
+    }
+
+    li::marker {
+      color: var(--green);
+    }
+
+    a {
+      color: var(--green);
+      text-underline-offset: .2em;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 4px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: .65rem 1rem;
+      border-radius: .65rem;
+      background: var(--green);
+      color: var(--bg);
+      text-decoration: none;
+      font-weight: 700;
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    .button:hover {
+      text-decoration: underline;
+    }
+
+    .listen {
+      padding: 1.5rem;
+      border: 0;
+      border-radius: 1rem;
+      background: var(--soft);
+      margin-bottom: 2rem;
+    }
+
+    footer {
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .columns {
+        grid-template-columns: 1fr;
+        gap: .75rem;
+      }
+
+      .listen {
+        padding: 1.1rem;
+      }
+
+      .button {
+        display: block;
+        margin-top: .35rem;
+        font-size: .93rem;
+        padding: .7rem .5rem;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<main class="container-lg px-3 my-5 markdown-body">
-<h1><a href="./">oddmint-studio</a></h1>
-<h1 id="oddmint-studio">Oddmint Studio</h1>
-<p>오드민트 스튜디오는 일상에서 쓰는 모바일 앱을 만드는 한국의 개발 스튜디오입니다.</p>
-<h2 id="개발-중인-앱--페이고블린-paygoblin">페이고블린 (PayGoblin)</h2>
-<p>페이고블린은 일하는 동안 예상 급여가 얼마나 쌓였는지 실시간으로 보여주는 iOS 및 Android용 앱입니다. 급여와 근무 일정을 입력하면 오늘 번 금액과 월세 같은 목표 금액의 달성도를 확인할 수 있습니다. 근무를 시작하거나 목표를 달성하면 선택한 캐릭터가 목소리로 응원합니다.</p>
-<ul><li><a href="https://paygoblin.app/">공식 홈페이지</a></li>
-<li><a href="https://paygoblin.app/support">고객지원</a></li>
-<li><a href="https://leeseung86.github.io/oddmint-studio/paygoblin/privacy.html">개인정보처리방침</a></li>
-<li><a href="https://leeseung86.github.io/oddmint-studio/paygoblin/terms.html">이용약관</a></li></ul>
-<h2 id="문의">문의</h2>
-<ul><li>앱 고객지원 <a href="mailto:hello@paygoblin.app">hello@paygoblin.app</a></li>
-<li>사업 및 아티스트 제휴 <a href="mailto:contact@paygoblin.app">contact@paygoblin.app</a></li></ul>
-</main>
+  <header>
+    <h1 id="oddmint-studio" lang="en">Oddmint Studio</h1>
+
+    <p lang="en">
+      Independent mobile app studio based in South Korea.
+    </p>
+
+    <p>
+      오드민트 스튜디오는 일상에 작은 즐거움과 따뜻한 위로를
+      더하는 한국의 1인 개발 스튜디오입니다.
+    </p>
+  </header>
+
+  <main>
+
+    <section id="paygoblin">
+      <h2 id="개발-중인-앱--페이고블린-paygoblin">
+        PayGoblin · 페이고블린
+      </h2>
+
+      <h3 class="quote">
+        <span lang="en">You worked hard today.</span><br>
+        오늘도 정말 고생했어요.
+      </h3>
+
+      <div class="columns">
+
+        <div lang="en">
+          <p>
+            Sometimes, after a long day at work,
+            all we need is someone to acknowledge our efforts.
+          </p>
+
+          <p>
+            PayGoblin was created to offer the words of
+            encouragement that so many of us rarely hear at work.
+          </p>
+
+          <p>
+            Watch your estimated earnings grow in real time
+            and receive comforting, encouraging, or humorous
+            voice messages from a character of your choice.
+          </p>
+        </div>
+
+        <div>
+          <p>
+            직장 생활을 하면서 열심히 일해도 고생했다는
+            말 한마디 듣기 어려운 날들이 있습니다.
+          </p>
+
+          <p>
+            누군가는 당신의 노력을 알아주었으면 하는 마음으로
+            페이고블린을 만들었습니다.
+          </p>
+
+          <p>
+            일하는 동안 실시간으로 쌓이는 예상 급여를 확인하고,
+            지치고 힘든 순간에는 당신이 선택한 캐릭터에게
+            위로와 격려를 받아보세요.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <h3>Features · 주요 기능</h3>
+
+      <ul>
+        <li>Real-time earnings tracker · 실시간 예상 급여 계산</li>
+        <li>Financial goals and progress tracking · 목표 금액 및 달성률 확인</li>
+        <li>Personalized voice encouragement · 상황별 맞춤 음성 응원</li>
+        <li>6 unique characters · 개성 있는 6명의 캐릭터</li>
+        <li>2,100 voice messages in 14 languages · 14개 언어, 총 2,100개의 음성</li>
+        <li>15 interface languages · 15개 언어 지원</li>
+        <li>No account required · 회원가입 없이 이용 가능</li>
+        <li>No banner or interstitial ads · 배너 및 전면 광고 없음</li>
+      </ul>
+    </section>
+
+    <section id="download">
+      <h3>Download · 다운로드</h3>
+
+      <p>
+        <strong>Android</strong>
+        <a class="button"
+           href="https://play.google.com/store/apps/details?id=com.paycheckapp.app">
+          Available on Google Play · 정식 출시
+        </a>
+      </p>
+
+      <p>
+        <strong>iOS</strong> — Coming Soon · 출시 준비 중
+      </p>
+    </section>
+
+    <section class="listen">
+      <h3>Free Voice Experience · 무료 음성 체험</h3>
+
+      <p lang="en">
+        You don't need to install the app to hear a few kind words.
+      </p>
+
+      <p>
+        오늘 하루가 힘들었다면, 앱을 설치하지 않아도 괜찮습니다.<br>
+        잠시 멈춰 당신을 위한 위로의 목소리를 들어보세요.
+      </p>
+
+      <a class="button" href="https://paygoblin.app/">
+        Listen for free · 무료로 위로받기
+      </a>
+    </section>
+
+    <section class="columns">
+
+      <div>
+        <h3>Official Links · 공식 링크</h3>
+
+        <ul>
+          <li>
+            <a href="https://paygoblin.app/">
+              Official Website · 공식 홈페이지
+            </a>
+          </li>
+
+          <li>
+            <a href="https://paygoblin.app/support">
+              Customer Support &amp; FAQ · 고객지원
+            </a>
+          </li>
+
+          <li>
+            <a href="https://leeseung86.github.io/oddmint-studio/paygoblin/privacy.html">
+              Privacy Policy · 개인정보처리방침
+            </a>
+          </li>
+
+          <li>
+            <a href="https://leeseung86.github.io/oddmint-studio/paygoblin/terms.html">
+              Terms of Service · 이용약관
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 id="문의">Contact · 문의</h3>
+
+        <p>
+          Customer Support · 고객지원<br>
+          <a href="mailto:hello@paygoblin.app">
+            hello@paygoblin.app
+          </a>
+        </p>
+
+        <p>
+          Business, Press &amp; Artist Partnerships · 사업, 언론 및 아티스트 제휴<br>
+          <a href="mailto:contact@paygoblin.app">
+            contact@paygoblin.app
+          </a>
+        </p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      <strong lang="en">
+        Your efforts deserve to be recognized.
+      </strong>
+      <br>
+      <strong>
+        당신의 노력은 인정받을 자격이 있습니다.
+      </strong>
+    </p>
+
+    <small lang="en">
+      © 2026 Oddmint Studio. All rights reserved.
+    </small>
+  </footer>
+
 </body>
 </html>
